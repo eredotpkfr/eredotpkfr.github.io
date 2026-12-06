@@ -21,7 +21,7 @@
         <span class="t-sess">[eredotpkfr]</span>
         <span class="t-win">0:bash*</span>
         <span class="t-msg"></span>
-        <span class="t-right"><span class="t-path">{% if page.layout == "post" %}~/projects/{{ page.title }}{% elsif page.layout == "home" %}~/projects{% else %}~{% endif %}</span><span class="t-pos"></span><span class="t-clock"></span></span>
+        <span class="t-right"><button type="button" class="t-theme" aria-haspopup="listbox" aria-label="Choose theme"></button><span class="t-path">{% if page.layout == "post" %}~/projects/{{ page.title }}{% elsif page.layout == "home" %}~/projects{% else %}~{% endif %}</span><span class="t-pos"></span><span class="t-clock"></span></span>
       </div>
     </div>
 
@@ -51,8 +51,8 @@
       window.addEventListener("resize", place);
 
       function link(e) { return e.target.closest && e.target.closest("a[href]"); }
-      function show(e) { var a = link(e); if (a) msg.textContent = "-> " + a.href; }
-      function hide(e) { if (link(e)) msg.textContent = ""; }
+      function show(e) { if (bar.hasAttribute("data-busy")) return; var a = link(e); if (a) msg.textContent = "-> " + a.href; }
+      function hide(e) { if (bar.hasAttribute("data-busy")) return; if (link(e)) msg.textContent = ""; }
       document.addEventListener("mouseover", show);
       document.addEventListener("mouseout", hide);
       document.addEventListener("focusin", show);
@@ -157,7 +157,7 @@
             cmd.textContent += text[i++];
             setTimeout(tick, 22 + Math.random() * 36);
           } else {
-            setTimeout(function () { location.href = a.href; }, 225);
+            setTimeout(function () { document.body.classList.add("leaving"); location.href = a.href; }, 225);
           }
         })();
       }

@@ -2,9 +2,12 @@
 layout: default
 ---
 
-<div class="term">
+<div class="term"{% if page.nf %} data-home{% endif %}>
 {{ content }}
-{%- if site.posts.size > 0 -%}
+{%- if page.nf -%}
+{%- assign sorted = site.posts | sort: "title" -%}
+<div class="out ls-names">{% for post in sorted %}<a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>{% endfor %}</div>
+{%- elsif site.posts.size > 0 -%}
 <div class="out listing">
   <div class="post-total">total {{ site.posts.size }}</div>
   <ul class="post-list">
@@ -14,7 +17,7 @@ layout: default
   </ul>
 </div>
 {%- endif -%}
-<div class="line final"><span class="prompt">root<em>@</em>eredotpkfr<em>:~/projects#</em></span> <span class="cmd" data-text=""></span></div>
+<div class="line final"><span class="prompt">root<em>@</em>eredotpkfr<em>:{% if page.nf %}~{% else %}~/projects{% endif %}#</em></span> <span class="cmd" data-text=""></span></div>
 </div>
 
 <script>
@@ -24,6 +27,14 @@ layout: default
   document.querySelectorAll(".ls-date").forEach(function (el) {
     var age = nowSec - parseInt(el.getAttribute("data-ts"), 10);
     el.textContent = el.getAttribute(age > SIX_MONTHS || age < 0 ? "data-old" : "data-recent");
+  });
+
+  var wanted = location.pathname.replace(/^\/+|\/+$/g, "").replace(/\.html$/, "") || "requested-page";
+  document.querySelectorAll(".nf-path").forEach(function (el) { el.textContent = wanted; });
+  document.querySelectorAll("[data-nf]").forEach(function (el) {
+    var text = el.getAttribute("data-nf") + wanted;
+    el.setAttribute("data-text", text);
+    el.textContent = text;
   });
 
   var stamp = document.getElementById("lastlogin");
@@ -42,6 +53,7 @@ layout: default
   var term = document.querySelector(".term");
   if (!term) return;
 
+
   var nodes = [].slice.call(term.children);
   var cursor = document.createElement("span");
   cursor.className = "cursor";
@@ -52,7 +64,12 @@ layout: default
 
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   function reveal(n) { n.style.visibility = "visible"; }
-  function park() { term.querySelector(".final .cmd").after(cursor); cursor.classList.remove("typing"); }
+  function park() {
+    term.querySelector(".final .cmd").after(cursor);
+    cursor.classList.remove("typing");
+    window.__termReady = true;
+    document.dispatchEvent(new Event("term:ready"));
+  }
 
   function showAll() { nodes.forEach(reveal); park(); }
 
@@ -123,7 +140,7 @@ layout: default
 
   var busy = false;
   term.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest(".post-list a");
+    var a = e.target.closest && e.target.closest(".post-list a, .ls-names a");
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     if (reduced) return;
     e.preventDefault();
@@ -131,7 +148,7 @@ layout: default
     if (busy) return;
     busy = true;
 
-    var dir = a.textContent.replace(/\/$/, "");
+    var dir = (term.hasAttribute("data-home") ? "projects/" : "") + a.textContent.replace(/\/$/, "");
     var cmd = term.querySelector(".final .cmd");
     var text = "cd " + dir;
     cmd.after(cursor);
@@ -145,6 +162,7 @@ layout: default
       }
       await sleep(225);
       try { sessionStorage.setItem("cd", a.pathname); } catch (err) {}
+      document.body.classList.add("leaving");
       location.href = a.href;
     })();
   });
