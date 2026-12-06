@@ -3,9 +3,10 @@ layout: post
 title:  "fipv"
 date:   2021-11-05 10:26:23 +0300
 categories: projects
+description: "Fast IP validator written in C and shipped as a Python module"
 tags: ipv4 ipv6 validator c python
 ---
-![Test](https://github.com/eredotpkfr/fipv/actions/workflows/python-package-test.yml/badge.svg) ![PyPI](https://img.shields.io/pypi/v/fipv) ![PyPI - Python Version](https://img.shields.io/pypi/pyversions/fipv) ![License: MIT](https://img.shields.io/badge/license-MIT-informational.svg) ![Stars](https://img.shields.io/github/stars/eredotpkfr/fipv?style=social)
+![Test](https://github.com/eredotpkfr/fipv/actions/workflows/python-package-test.yml/badge.svg){: width="101" height="20"} ![PyPI](https://img.shields.io/pypi/v/fipv){: width="78" height="20"} ![PyPI - Python Version](https://img.shields.io/pypi/pyversions/fipv){: width="266" height="20"} ![License: MIT](https://img.shields.io/badge/license-MIT-informational.svg){: width="78" height="20"} ![Stars](https://img.shields.io/github/stars/eredotpkfr/fipv?style=social){: width="82" height="20"}
 {: .badges}
 
 <p class="links">

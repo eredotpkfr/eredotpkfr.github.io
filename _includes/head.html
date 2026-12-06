@@ -1,7 +1,14 @@
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#111513">
+  <style>html { background: #111513; color-scheme: dark; }</style>
+  <link rel="preload" href="{{ "/assets/fonts/source-code-pro-latin.woff2" | relative_url }}" as="font" type="font/woff2" crossorigin>
+  {%- if page.layout == "post" -%}
+  <link rel="preconnect" href="https://img.shields.io" crossorigin>
+  {%- endif -%}
   <script>
     document.documentElement.classList.add("js");
     try { if (sessionStorage.getItem("cd") === location.pathname) document.documentElement.classList.add("cd-in"); } catch (e) {}

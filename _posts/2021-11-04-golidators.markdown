@@ -3,9 +3,10 @@ layout: post
 title:  "golidators"
 date:   2021-11-04 10:26:23 +0300
 categories: projects
+description: "Data validation functions and regexes for Go: domain, hashes, IP, CIDR, MAC, port, URL, UUID and credit card"
 tags: golang validator validation data-validation golang-package
 ---
-![Workflow](https://github.com/eredotpkfr/golidators/actions/workflows/go.yml/badge.svg) ![Go Report Card](https://goreportcard.com/badge/github.com/eredotpkfr/golidators) ![Go Reference](https://pkg.go.dev/badge/github.com/eredotpkfr/golidators.svg) ![Go Version](https://img.shields.io/github/go-mod/go-version/eredotpkfr/golidators) ![Release](https://img.shields.io/github/v/release/eredotpkfr/golidators) ![License](https://img.shields.io/badge/license-MIT-blue) ![Stars](https://img.shields.io/github/stars/eredotpkfr/golidators?style=social)
+![Workflow](https://github.com/eredotpkfr/golidators/actions/workflows/go.yml/badge.svg){: width="103" height="20"} ![Go Report Card](https://goreportcard.com/badge/github.com/eredotpkfr/golidators){: width="118" height="20"} ![Go Reference](https://pkg.go.dev/badge/github.com/eredotpkfr/golidators.svg){: width="90" height="20"} ![Go Version](https://img.shields.io/github/go-mod/go-version/eredotpkfr/golidators){: width="66" height="20"} ![Release](https://img.shields.io/github/v/release/eredotpkfr/golidators){: width="94" height="20"} ![License](https://img.shields.io/badge/license-MIT-blue){: width="78" height="20"} ![Stars](https://img.shields.io/github/stars/eredotpkfr/golidators?style=social){: width="82" height="20"}
 {: .badges}
 
 <p class="links">

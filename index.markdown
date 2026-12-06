@@ -3,6 +3,7 @@ title: ~/
 layout: home
 permalink: /
 ---
+<div class="out motd">Last login: <span id="lastlogin"></span> from 127.0.0.1</div>
 <div class="line"><span class="prompt">root<em>@</em>eredotpkfr<em>:~#</em></span> <span class="cmd" data-text="cat .manifesto">cat .manifesto</span></div>
 <div class="out">
 <div>There's no place like <b class="hl">127.0.0.1</b></div>

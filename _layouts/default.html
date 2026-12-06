@@ -16,6 +16,70 @@
 
     </div>
 
+    <div class="tmux">
+      <div class="inner">
+        <span class="t-sess">[eredotpkfr]</span>
+        <span class="t-win">0:bash*</span>
+        <span class="t-msg"></span>
+        <span class="t-right"><span class="t-path">{% if page.layout == "post" %}~/projects/{{ page.title }}{% elsif page.layout == "home" %}~/projects{% else %}~{% endif %}</span><span class="t-pos"></span><span class="t-clock"></span></span>
+      </div>
+    </div>
+
+    <script>
+    (function () {
+      var bar = document.querySelector(".tmux");
+      if (!bar) return;
+      var msg = bar.querySelector(".t-msg"), pos = bar.querySelector(".t-pos"), clock = bar.querySelector(".t-clock");
+      var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+      function tick() {
+        var d = new Date();
+        clock.textContent = pad(d.getHours()) + ":" + pad(d.getMinutes()) + " " + pad(d.getDate()) + "-" + MON[d.getMonth()] + "-" + String(d.getFullYear()).slice(2);
+      }
+      tick();
+      setInterval(tick, 20000);
+
+      function place() {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        if (max <= 0) { pos.textContent = "All"; return; }
+        var pct = Math.round(window.scrollY / max * 100);
+        pos.textContent = pct <= 0 ? "Top" : pct >= 99 ? "Bot" : pct + "%";
+      }
+      place();
+      window.addEventListener("scroll", function () { requestAnimationFrame(place); }, { passive: true });
+      window.addEventListener("resize", place);
+
+      function link(e) { return e.target.closest && e.target.closest("a[href]"); }
+      function show(e) { var a = link(e); if (a) msg.textContent = "-> " + a.href; }
+      function hide(e) { if (link(e)) msg.textContent = ""; }
+      document.addEventListener("mouseover", show);
+      document.addEventListener("mouseout", hide);
+      document.addEventListener("focusin", show);
+      document.addEventListener("focusout", hide);
+    })();
+    </script>
+
+    <script>
+    (function () {
+      if (navigator.connection && navigator.connection.saveData) return;
+      var seen = {};
+      function prefetch(e) {
+        var a = e.target.closest && e.target.closest("a[href]");
+        if (!a || a.origin !== location.origin || a.pathname === location.pathname || seen[a.pathname]) return;
+        seen[a.pathname] = true;
+        var l = document.createElement("link");
+        l.rel = "prefetch";
+        l.href = a.href;
+        document.head.appendChild(l);
+      }
+      document.addEventListener("mouseover", prefetch, { passive: true });
+      document.addEventListener("touchstart", prefetch, { passive: true });
+      document.addEventListener("focusin", prefetch);
+      document.addEventListener("click", prefetch, true);
+    })();
+    </script>
+
     <script>
     (function () {
       document.querySelectorAll("figure.highlight").forEach(function (fig) {

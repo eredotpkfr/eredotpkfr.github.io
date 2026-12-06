@@ -9,9 +9,13 @@ header_pages:
   - whoami.markdown
 
 footer: '<a href="https://github.com/eredotpkfr/" target="_blank">github</a> | <a href="https://www.erdoganyoksul.com/pgp.txt" target="_blank">pgp</a>'
+description: Projects and notes of eredotpkfr, a software engineer working on cyber security and CTI
 baseurl:
 style: dark # dark (default) or light
 listen_for_clients_preferred_style: false # true or false (default)
 
 plugins:
   - jekyll-seo-tag
+
+sass:
+  style: compressed

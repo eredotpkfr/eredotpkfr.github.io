@@ -8,13 +8,8 @@ layout: default
 <div class="out listing">
   <div class="post-total">total {{ site.posts.size }}</div>
   <ul class="post-list">
-    {%- assign six_months = 15778800 -%}
-    {%- assign now = site.time | date: "%s" | plus: 0 -%}
     {%- for post in site.posts -%}
-    {%- assign then = post.date | date: "%s" | plus: 0 -%}
-    {%- assign age = now | minus: then -%}
-    {%- if age > six_months -%}{%- assign when = post.date | date: "%b %e  %Y" -%}{%- else -%}{%- assign when = post.date | date: "%b %e %H:%M" -%}{%- endif -%}
-    <li><span class="meta">drwxr-xr-x 2 root root 4096 {{ when }} </span><a href="{{ post.url | relative_url }}">{{ post.title | escape }}/</a></li>
+    <li><span class="meta">drwxr-xr-x <span class="sm-hide">2 root root 4096 </span><span class="ls-date" data-ts="{{ post.date | date: '%s' }}" data-recent="{{ post.date | date: '%b %e %H:%M' }}" data-old="{{ post.date | date: '%b %e  %Y' }}">{{ post.date | date: "%b %e  %Y" }}</span> </span><a href="{{ post.url | relative_url }}">{{ post.title | escape }}/</a></li>
     {%- endfor -%}
   </ul>
 </div>
@@ -24,6 +19,26 @@ layout: default
 
 <script>
 (function () {
+  var SIX_MONTHS = 15778800;
+  var nowSec = Date.now() / 1000;
+  document.querySelectorAll(".ls-date").forEach(function (el) {
+    var age = nowSec - parseInt(el.getAttribute("data-ts"), 10);
+    el.textContent = el.getAttribute(age > SIX_MONTHS || age < 0 ? "data-old" : "data-recent");
+  });
+
+  var stamp = document.getElementById("lastlogin");
+  if (stamp) {
+    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    var fmt = function (d) {
+      var day = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()];
+      var mon = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()];
+      return day + " " + mon + " " + (d.getDate() < 10 ? " " : "") + d.getDate() + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()) + " " + d.getFullYear();
+    };
+    var last = null;
+    try { last = parseInt(localStorage.getItem("lastlogin"), 10); localStorage.setItem("lastlogin", Date.now()); } catch (err) {}
+    stamp.textContent = fmt(last ? new Date(last) : new Date());
+  }
+
   var term = document.querySelector(".term");
   if (!term) return;
 
@@ -40,6 +55,44 @@ layout: default
   function park() { term.querySelector(".final .cmd").after(cursor); cursor.classList.remove("typing"); }
 
   function showAll() { nodes.forEach(reveal); park(); }
+
+  var booted = false;
+  try { booted = !!sessionStorage.getItem("booted"); } catch (err) {}
+  var skip = false;
+  ["keydown", "pointerdown"].forEach(function (ev) { window.addEventListener(ev, function () { skip = true; }, { once: true }); });
+
+  async function boot() {
+    if (reduced || seen || booted) return;
+    try { sessionStorage.setItem("booted", "1"); } catch (err) {}
+
+    var box = document.createElement("div");
+    box.className = "boot";
+    term.prepend(box);
+
+    var units = [
+      "Started Network Manager.",
+      "Reached target Network is Online.",
+      "Started OpenBSD Secure Shell server.",
+      "Reached target Multi-User System."
+    ];
+    for (var u = 0; u < units.length; u++) {
+      var row = document.createElement("div");
+      row.innerHTML = '[  <span class="ok">OK</span>  ] ' + units[u];
+      box.appendChild(row);
+      if (!skip) await sleep(110 + Math.random() * 90);
+    }
+
+    var login = document.createElement("div");
+    login.textContent = "eredotpkfr login: ";
+    box.appendChild(login);
+    var user = "root";
+    for (var k = 0; k < user.length; k++) {
+      if (!skip) await sleep(70 + Math.random() * 60);
+      login.textContent += user[k];
+    }
+    if (!skip) await sleep(260);
+    box.remove();
+  }
 
   async function play() {
     for (var i = 0; i < nodes.length; i++) {
@@ -104,6 +157,6 @@ layout: default
   });
 
   if (reduced || seen) { showAll(); return; }
-  play().catch(showAll);
+  boot().then(play).catch(showAll);
 })();
 </script>

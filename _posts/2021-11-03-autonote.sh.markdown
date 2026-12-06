@@ -3,9 +3,10 @@ layout: post
 title:  "autonote.sh"
 date:   2021-11-03 10:26:23 +0300
 categories: projects
+description: "Bash script to automatically push your notes to github"
 tags: bash bash-script notes automation git
 ---
-<p class="badges"><a href="https://github.com/eredotpkfr/autonote.sh"><img alt="Language" src="https://img.shields.io/github/languages/top/eredotpkfr/autonote.sh?labelColor=059669&color=e6e6e6&logo=gnubash&logoColor=white"></a> <a href="https://github.com/eredotpkfr/autonote.sh/blob/master/LICENSE"><img alt="License" src="https://img.shields.io/github/license/eredotpkfr/autonote.sh?labelColor=059669&color=e6e6e6"></a> <a href="https://github.com/eredotpkfr/autonote.sh"><img alt="Stars" src="https://img.shields.io/github/stars/eredotpkfr/autonote.sh?style=flat&labelColor=059669&color=e6e6e6&logo=github"></a></p>
+<p class="badges"><a href="https://github.com/eredotpkfr/autonote.sh"><img alt="Language" src="https://img.shields.io/github/languages/top/eredotpkfr/autonote.sh?labelColor=059669&color=e6e6e6&logo=gnubash&logoColor=white" width="105" height="20"></a> <a href="https://github.com/eredotpkfr/autonote.sh/blob/master/LICENSE"><img alt="License" src="https://img.shields.io/github/license/eredotpkfr/autonote.sh?labelColor=059669&color=e6e6e6" width="102" height="20"></a> <a href="https://github.com/eredotpkfr/autonote.sh"><img alt="Stars" src="https://img.shields.io/github/stars/eredotpkfr/autonote.sh?style=flat&labelColor=059669&color=e6e6e6&logo=github" width="71" height="20"></a></p>
 
 <p class="links">
     <a href="https://www.youtube.com/watch?v=3x0NBIHnO4s">YouTube</a> • <a href="https://www.github.com/eredotpkfr/autonote.sh">GitHub</a>
