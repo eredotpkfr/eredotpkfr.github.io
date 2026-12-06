@@ -3,31 +3,33 @@ layout: post
 title:  "golidators"
 date:   2021-11-04 10:26:23 +0300
 categories: projects
-tags: go golang validation data-validation validator validations validate data-validator golang-package golidators
+tags: golang validator validation data-validation golang-package
 ---
 ![Workflow](https://github.com/eredotpkfr/golidators/actions/workflows/go.yml/badge.svg) ![Go Report Card](https://goreportcard.com/badge/github.com/eredotpkfr/golidators) ![Go Reference](https://pkg.go.dev/badge/github.com/eredotpkfr/golidators.svg) ![Go Version](https://img.shields.io/github/go-mod/go-version/eredotpkfr/golidators) ![Release](https://img.shields.io/github/v/release/eredotpkfr/golidators) ![License](https://img.shields.io/badge/license-MIT-blue) ![Stars](https://img.shields.io/github/stars/eredotpkfr/golidators?style=social)
+{: .badges}
 
-# golidators
-Golidators is a golang package, it includes basic data validation functions and regexes. Also available on [pkg.go.dev](https://pkg.go.dev/github.com/eredotpkfr/golidators) and [github.com](https://www.github.com/eredotpkfr/golidators)
+<p class="links">
+    <a href="#install">Install</a> • <a href="#usage">Usage</a> • <a href="https://pkg.go.dev/github.com/eredotpkfr/golidators">Doc</a> • <a href="https://www.github.com/eredotpkfr/golidators">GitHub</a>
+</p>
+Golidators is a golang package, it includes basic data validation functions and regexes. Also available on [pkg.go.dev](https://pkg.go.dev/github.com/eredotpkfr/golidators)
 
-## Install
-{% highlight bash linenos %}
+# Features
+- `Domain`
+- `MD5`, `SHA1`, `SHA224`, `SHA256`, `SHA512`
+- `IPv4`, `IPv4CIDR`, `IPv6`, `IPv6CIDR`
+- `MAC`
+- `Port`
+- `URL`
+- `UUID`
+- `CreditCard/Luhn`
+
+# Install
+{% highlight bash %}
 $ go get github.com/eredotpkfr/golidators
 {% endhighlight %}
 
-## Overview
-Following validators available on this package:
-- Domain
-- MD5, SHA1, SHA224, SHA256, SHA512
-- IPv4, IPv4CIDR, IPv6, IPv6CIDR
-- MAC
-- Port
-- URL
-- UUID
-
-## Usage
-Just import and use it. Also see documentation at [pkg.go.dev](https://pkg.go.dev/github.com/eredotpkfr/golidators#section-documentation)
-{% highlight go linenos %}
+# Usage
+{% highlight go %}
 package main
 
 import (
@@ -51,7 +53,6 @@ func main() {
 }
 {% endhighlight %}
 
-## Contact
+# Contact
 Blog - [erdoganyoksul.com](https://www.erdoganyoksul.com)
 Mail - erdoganyoksul3@gmail.com
-

@@ -3,32 +3,34 @@ layout: post
 title:  "subscan"
 date:   2024-12-15 10:00:00 +0300
 categories: projects
-tags: rust crawler scanner bruteforce rust-lang subdomain pentesting pentest-tool searchengines subdomain-enumeration zonetransfer
+tags: subdomain-enumeration pentest scanner brute-force crawler
 ---
-<div align="center">
+<div align="center" class="logo">
     <img alt="Subscan Logo" height="105px" src="https://github.com/eredotpkfr/subscan/blob/main/assets/logo-light.png?raw=true">
 </div>
-<p align="center">
+<p class="badges" align="center"><a href="https://github.com/eredotpkfr/subscan/actions/workflows/tests.yml"><img alt="Test" src="https://img.shields.io/github/actions/workflow/status/eredotpkfr/subscan/tests.yml?label=test&logo=Github&labelColor=ff3030&color=e6e6e6"></a> <a href="https://app.codecov.io/gh/eredotpkfr/subscan"><img alt="Coverage" src="https://img.shields.io/codecov/c/gh/eredotpkfr/subscan?labelColor=ff3030&color=e6e6e6&logo=codecov&logoColor=white"></a> <a href="https://crates.io/crates/subscan"><img alt="Crates.io" src="https://img.shields.io/crates/v/subscan?logoColor=white&color=e6e6e6&labelColor=ff3030"></a> <a href="https://docs.rs/subscan/latest/subscan/"><img alt="Docs.rs" src="https://img.shields.io/docsrs/subscan?logoColor=white&color=e6e6e6&labelColor=ff3030&logo=Rust"></a></p>
+<p class="badges" align="center"><a href="https://github.com/eredotpkfr/subscan/actions/workflows/docker.yml"><img alt="Docker" src="https://img.shields.io/github/actions/workflow/status/eredotpkfr/subscan/docker.yml?label=docker&logo=Docker&labelColor=ff3030&color=e6e6e6&logoColor=white"></a> <a href="https://github.com/eredotpkfr/subscan/actions/workflows/mdbook.yml"><img alt="Book" src="https://img.shields.io/github/actions/workflow/status/eredotpkfr/subscan/mdbook.yml?label=book&logo=Rust&labelColor=ff3030&color=e6e6e6"></a></p>
+<p class="badges" align="center"><a href="https://pre-commit.com/"><img alt="Pre-commit" src="https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit&logoColor=white&color=e6e6e6&labelColor=ff3030"></a> <a href="https://gitleaks.io/"><img alt="Gitleaks" src="https://img.shields.io/badge/protected%20by-gitleaks-blue?color=e6e6e6&labelColor=ff3030"></a> <a href="https://github.com/rust-secure-code/safety-dance/"><img alt="Unsafe Forbidden" src="https://img.shields.io/badge/unsafe-forbidden-success.svg?color=e6e6e6&labelColor=ff3030"></a> <a href="https://github.com/eredotpkfr/subscan/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/eredotpkfr/subscan?labelColor=ff3030&color=e6e6e6"></a></p>
+<p class="links">
     <a href="https://github.com/eredotpkfr/subscan/?tab=readme-ov-file#install">Install</a> • <a href="https://github.com/eredotpkfr/subscan/?tab=readme-ov-file#usage">Usage</a> • <a href="https://docs.rs/subscan/latest/subscan/">Doc</a> • <a href="https://www.erdoganyoksul.com/subscan/">Book</a> • <a href="https://github.com/eredotpkfr/subscan/?tab=readme-ov-file#docker">Docker</a> • <a href="https://github.com/eredotpkfr/subscan/?tab=readme-ov-file#development">Development</a>
 </p>
-<br>
 Subscan is a powerful subdomain enumeration tool built with [Rust](https://www.rust-lang.org/), specifically designed for penetration testing purposes. It combines various discovery techniques into a single, lightweight binary, making subdomain hunting easier and faster for security researchers
 
-## Features
-• Use multiple search engines (`Google`, `Yahoo`, `Bing`, `DuckDuckGo`, etc.)
-• Integrate with APIs like `Shodan`, `Censys`, `VirusTotal` and more
-• Perform zone transfer checks
-• Subdomain brute-forcing with optimized wordlists
-• Resolve IP addresses for all subdomains
-• Export reports in `CSV`, `HTML`, `JSON`, or `TXT` formats
-• Customize HTTP requests (user-agent, timeout, etc.)
-• Rotate requests via proxies (`--proxy` argument)
-• Fine-tune IP resolver with `--resolver` arguments
-• Filter and run specific modules with `--skips` and `--modules`
-• Native support for `amd64` and `arm64` Linux platforms
-• A tiny container that won't eat up your storage, under 1GB and ready to roll
-• Compatible with multiple platforms and easy to install as a single binary
+# Features
+- Use multiple search engines (`Google`, `Yahoo`, `Bing`, `DuckDuckGo`, etc.)
+- Integrate with APIs like `Shodan`, `Censys`, `VirusTotal` and more
+- Perform zone transfer checks
+- Subdomain brute-forcing with optimized wordlists
+- Resolve IP addresses for all subdomains
+- Export reports in `CSV`, `HTML`, `JSON`, or `TXT` formats
+- Customize HTTP requests (user-agent, timeout, etc.)
+- Rotate requests via proxies (`--proxy` argument)
+- Fine-tune IP resolver with `--resolver` arguments
+- Filter and run specific modules with `--skips` and `--modules`
+- Native support for `amd64` and `arm64` Linux platforms
+- A tiny container that won't eat up your storage, under 1GB and ready to roll
+- Compatible with multiple platforms and easy to install as a single binary
 
-## Contact
+# Contact
 Blog - [erdoganyoksul.com](https://www.erdoganyoksul.com)
 Mail - erdoganyoksul3@gmail.com

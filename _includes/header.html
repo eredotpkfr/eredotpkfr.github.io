@@ -1,6 +1,8 @@
 {%- assign page_paths = site.header_pages | default: default_paths -%}
 <header>
   <div class="menu">
+    <div class="ps1-wrap">
+      <a class="ps1" href="{{ '/' | relative_url }}">root<em>@</em>eredotpkfr<em>:{% if page.layout == "post" %}~/projects/{{ page.title }}{% else %}~{% endif %}#</em></a><span class="ps1-cmd"></span></div>
     <ul>
       {%- for path in page_paths -%}
         {%- assign my_page = site.pages | where: "path", path | first -%}

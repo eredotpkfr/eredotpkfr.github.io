@@ -1,0 +1,30 @@
+---
+layout: post
+title:  "preader"
+date:   2026-12-06 10:00:00 +0300
+categories: projects
+tags: rust python pyo3 file-reader resumable
+---
+<p class="badges"><a href="https://github.com/eredotpkfr/preader/actions/workflows/tests.yml"><img alt="Test" src="https://img.shields.io/github/actions/workflow/status/eredotpkfr/preader/tests.yml?branch=main&label=test&logo=Github&labelColor=059669&color=e6e6e6"></a> <a href="https://app.codecov.io/gh/eredotpkfr/preader"><img alt="Coverage" src="https://img.shields.io/codecov/c/gh/eredotpkfr/preader?branch=main&labelColor=059669&color=e6e6e6&logo=codecov&logoColor=white"></a> <a href="https://crates.io/crates/preader"><img alt="Crates.io" src="https://img.shields.io/crates/v/preader?labelColor=059669&color=e6e6e6&logoColor=white"></a> <a href="https://pypi.org/project/preader/"><img alt="PyPI" src="https://img.shields.io/pypi/v/preader?labelColor=059669&color=e6e6e6&logo=pypi&logoColor=white"></a> <a href="https://docs.rs/preader/latest/preader/"><img alt="Docs.rs" src="https://img.shields.io/docsrs/preader?labelColor=059669&color=e6e6e6&logo=Rust&logoColor=white"></a> <a href="https://erdoganyoksul.com/preader/"><img alt="Book" src="https://img.shields.io/github/actions/workflow/status/eredotpkfr/preader/docs.yml?branch=main&label=book&logo=Rust&labelColor=059669&color=e6e6e6&logoColor=white"></a> <a href="https://github.com/eredotpkfr/preader/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/eredotpkfr/preader?labelColor=059669&color=e6e6e6"></a></p>
+
+<p class="links">
+    <a href="https://github.com/eredotpkfr/preader#install">Install</a> • <a href="https://github.com/eredotpkfr/preader#usage">Usage</a> • <a href="https://erdoganyoksul.com/preader/">Book</a> • <a href="https://github.com/eredotpkfr/preader">GitHub</a>
+</p>
+`preader` is a file reader that tracks read progress and manages read state. You can read a file in `chunks`, `lines`, `bytes`, or delimited `segments`, save your position at any point, and resume later from exactly where you left off, even after a restart
+
+The library is available as a [Rust crate](https://crates.io/crates/preader) and as a [Python package](https://pypi.org/project/preader/) (via [PyO3](https://pyo3.rs/) bindings). Both APIs expose the same features with the same semantics
+{: style="margin-top: 21px"}
+
+# Features
+- **Multiple Iterators:** Read files using `lines()`, `bytes()`, `chunks()`, or `segments()` depending on your use case
+- **Resumable Reads:** Persist your read position to disk using `save()`, then resume from the same state whenever you want
+- **Read Percentage:** Track how far you have read through the file with the `percent()` method
+- **Autosave:** Automatically saves your state at a configurable byte interval so you don't lose progress if the program crashes
+- **State Management:** Manage saved states through the registry with `names()`, `load()`, `search()`, `delete()`, `resync()` and more
+- **State Verification:** Checks file size, path, modification time, and fingerprint before resuming to detect changes
+- **Windowing:** Control the read range with `start`, `end`, `skip`, and `limit` parameters
+- **Cross Platform:** Works on Linux, macOS, and Windows with portable state naming rules
+
+# Contact
+Blog - [erdoganyoksul.com](https://www.erdoganyoksul.com)
+Mail - erdoganyoksul3@gmail.com

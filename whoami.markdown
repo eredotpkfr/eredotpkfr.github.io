@@ -1,5 +1,5 @@
 ---
-title: /whoami.txt
+title: ~/whoami.md
 layout: whoami
 permalink: /whoami
 ---

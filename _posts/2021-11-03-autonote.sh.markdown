@@ -3,10 +3,23 @@ layout: post
 title:  "autonote.sh"
 date:   2021-11-03 10:26:23 +0300
 categories: projects
-tags: ubuntu script bash bash_script
+tags: bash bash-script notes automation git
 ---
-## autonote.sh
-Bash script to automatically push your notes to github. Configuration and usage on [youtube](https://www.youtube.com/watch?v=3x0NBIHnO4s). Also available on [github](https://www.github.com/eredotpkfr/autonote.sh).
-## Contact
+<p class="badges"><a href="https://github.com/eredotpkfr/autonote.sh"><img alt="Language" src="https://img.shields.io/github/languages/top/eredotpkfr/autonote.sh?labelColor=059669&color=e6e6e6&logo=gnubash&logoColor=white"></a> <a href="https://github.com/eredotpkfr/autonote.sh/blob/master/LICENSE"><img alt="License" src="https://img.shields.io/github/license/eredotpkfr/autonote.sh?labelColor=059669&color=e6e6e6"></a> <a href="https://github.com/eredotpkfr/autonote.sh"><img alt="Stars" src="https://img.shields.io/github/stars/eredotpkfr/autonote.sh?style=flat&labelColor=059669&color=e6e6e6&logo=github"></a></p>
+
+<p class="links">
+    <a href="https://www.youtube.com/watch?v=3x0NBIHnO4s">YouTube</a> • <a href="https://www.github.com/eredotpkfr/autonote.sh">GitHub</a>
+</p>
+`autonote.sh` is a bash script to automatically push your notes to github. Configuration and usage on [youtube](https://www.youtube.com/watch?v=3x0NBIHnO4s)
+
+# Features
+- One run stages, commits and pushes all your notes to `github`
+- Uses the current date as the commit message
+- Asks for confirmation with `zenity` before removing deleted files from the repository
+- Shows desktop notifications with `notify-send` for every result
+- Checks the internet connection before starting
+- Pushes pending local commits even when there is nothing new to commit
+
+# Contact
 Blog - [erdoganyoksul.com](https://www.erdoganyoksul.com)
 Mail - erdoganyoksul3@gmail.com

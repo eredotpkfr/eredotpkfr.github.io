@@ -2,16 +2,108 @@
 layout: default
 ---
 
+<div class="term">
 {{ content }}
-{% assign contentwonl = content | strip_newlines %} {% unless contentwonl == ""  %} <br /> {% endunless %} <!-- add line break if there is any content -->
-
 {%- if site.posts.size > 0 -%}
-  <ul>
+<div class="out listing">
+  <div class="post-total">total {{ site.posts.size }}</div>
+  <ul class="post-list">
+    {%- assign six_months = 15778800 -%}
+    {%- assign now = site.time | date: "%s" | plus: 0 -%}
     {%- for post in site.posts -%}
-    <li>
-      {%- assign date_format = "%Y-%m-%d" -%}
-      [ {{ post.date | date: date_format }} ] <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-    </li>
+    {%- assign then = post.date | date: "%s" | plus: 0 -%}
+    {%- assign age = now | minus: then -%}
+    {%- if age > six_months -%}{%- assign when = post.date | date: "%b %e  %Y" -%}{%- else -%}{%- assign when = post.date | date: "%b %e %H:%M" -%}{%- endif -%}
+    <li><span class="meta">drwxr-xr-x 2 root root 4096 {{ when }} </span><a href="{{ post.url | relative_url }}">{{ post.title | escape }}/</a></li>
     {%- endfor -%}
   </ul>
+</div>
 {%- endif -%}
+<div class="line final"><span class="prompt">root<em>@</em>eredotpkfr<em>:~/projects#</em></span> <span class="cmd" data-text=""></span></div>
+</div>
+
+<script>
+(function () {
+  var term = document.querySelector(".term");
+  if (!term) return;
+
+  var nodes = [].slice.call(term.children);
+  var cursor = document.createElement("span");
+  cursor.className = "cursor";
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var nav = performance.getEntriesByType("navigation")[0];
+  var seen = !!nav && nav.type === "back_forward";
+
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function reveal(n) { n.style.visibility = "visible"; }
+  function park() { term.querySelector(".final .cmd").after(cursor); cursor.classList.remove("typing"); }
+
+  function showAll() { nodes.forEach(reveal); park(); }
+
+  async function play() {
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i], cmd = n.querySelector(".cmd");
+      reveal(n);
+      if (!cmd) { await sleep(90); continue; }
+
+      var text = cmd.getAttribute("data-text");
+      cmd.after(cursor);
+      if (!text) break;
+
+      cursor.classList.add("typing");
+      await sleep(325);
+      for (var c = 0; c < text.length; c++) {
+        cmd.textContent += text[c];
+        await sleep(Math.min(20 + Math.random() * 40, 1175 / text.length));
+      }
+      cursor.classList.remove("typing");
+      await sleep(200);
+    }
+    park();
+  }
+
+  nodes.forEach(function (n) {
+    var cmd = n.querySelector(".cmd");
+    if (cmd && !(reduced || seen)) cmd.textContent = "";
+  });
+
+  var busy = false;
+  term.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest(".post-list a");
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (reduced) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (busy) return;
+    busy = true;
+
+    var dir = a.textContent.replace(/\/$/, "");
+    var cmd = term.querySelector(".final .cmd");
+    var text = "cd " + dir;
+    cmd.after(cursor);
+    cursor.classList.add("typing");
+    cmd.textContent = "";
+
+    (async function () {
+      for (var c = 0; c < text.length; c++) {
+        cmd.textContent += text[c];
+        await sleep(22 + Math.random() * 36);
+      }
+      await sleep(225);
+      try { sessionStorage.setItem("cd", a.pathname); } catch (err) {}
+      location.href = a.href;
+    })();
+  });
+
+  window.addEventListener("pageshow", function (e) {
+    if (!e.persisted) return;
+    busy = false;
+    term.querySelector(".final .cmd").textContent = "";
+    park();
+  });
+
+  if (reduced || seen) { showAll(); return; }
+  play().catch(showAll);
+})();
+</script>
