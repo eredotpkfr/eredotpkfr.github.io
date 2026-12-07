@@ -12,9 +12,10 @@
   const pad = (n) => String(n).padStart(2, "0");
   const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
-  async function type(cmd, text, min, spread, cap = Infinity) {
+  async function type(cmd, text, min, spread, cap = Infinity, abort = () => false) {
     cmd.textContent = "";
     for (const ch of text) {
+      if (abort()) { cmd.textContent = text; return; }
       cmd.textContent += ch;
       await sleep(Math.min(min + Math.random() * spread, cap));
     }
@@ -35,6 +36,7 @@
     if (theme === themes[0]) root.removeAttribute("data-theme");
     else root.setAttribute("data-theme", id);
     doc.querySelector('meta[name="theme-color"]').content = theme.bg;
+    window.eredot.icon(theme);
     if (persist) try { localStorage.setItem("theme", id); } catch (e) {}
   }
 
@@ -66,6 +68,48 @@
   place();
   addEventListener("scroll", () => requestAnimationFrame(place), { passive: true });
   addEventListener("resize", place);
+
+  // tmux window list: every page visited in this session is a window
+  const win = bar.querySelector(".t-win");
+  const here = location.pathname;
+  const winName = doc.body.dataset.win || "bash";
+  let wins = [{ p: here, n: winName }];
+  let prev = "";
+
+  try {
+    const saved = JSON.parse(sessionStorage.getItem("tmux") || "{}");
+    wins = Array.isArray(saved.wins) ? saved.wins : [];
+    prev = saved.cur && saved.cur !== here ? saved.cur : saved.prev || "";
+    if (!wins.some((w) => w.p === here)) wins.push({ p: here, n: winName });
+    while (wins.length > 6) wins.splice(wins.findIndex((w) => w.p !== here), 1);
+    sessionStorage.setItem("tmux", JSON.stringify({ wins, cur: here, prev }));
+  } catch (e) {}
+
+  function paintWins() {
+    if (msg.firstChild) return;
+    let from = 0;
+    const draw = () => {
+      win.textContent = wins
+        .map((w, i) => (i < from ? "" : `${i}:${w.n}${w.p === here ? "*" : w.p === prev ? "-" : ""}`))
+        .filter(Boolean)
+        .join(" ");
+    };
+    draw();
+    while (from < wins.length - 1 && wins[from].p !== here && win.scrollWidth > win.clientWidth) {
+      from++;
+      draw();
+    }
+  }
+  paintWins();
+  new MutationObserver(paintWins).observe(msg, { childList: true });
+  addEventListener("resize", paintWins);
+  addEventListener("pageshow", (e) => { if (e.persisted) paintWins(); });
+
+  // Cursor goes hollow when the window loses focus, like a real terminal
+  const focus = () => root.classList.toggle("blurred", !doc.hasFocus());
+  addEventListener("focus", focus);
+  addEventListener("blur", focus);
+  focus();
 
   const linkOf = (e) => e.target.closest && e.target.closest("a[href]");
   const hint = (on) => (e) => {
@@ -112,6 +156,7 @@
       const a = linkOf(e);
       if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       if ((a.target && a.target !== "_self") || a.origin !== location.origin || a.hasAttribute("download")) return;
+      if (/\.(?!html?$)[a-z0-9]+$/i.test(a.pathname)) return;
       if (a.pathname === location.pathname && a.search === location.search) return;
       e.preventDefault();
 
@@ -128,7 +173,7 @@
       cursor.className = "cursor typing";
       cmd.after(cursor);
       if (a.pathname !== "/") try { sessionStorage.setItem("cd", a.pathname); } catch (err) {}
-      await type(cmd, a.pathname === "/" ? "cd ~/" : `cat ${a.textContent.trim()}`, 22, 36);
+      await type(cmd, `cd ${a.textContent.trim()}`, 22, 36);
       await sleep(225);
       go(a.href);
     });
@@ -143,16 +188,27 @@
     });
   }
 
-  // Post header types its command after arriving from the listing
-  const head = doc.querySelector(".post-head .cmd");
-  if (head && root.classList.contains("cd-in")) {
-    const done = () => root.classList.remove("cd-in");
+  // Page headers type their command(s) after arriving from the menu or listing
+  const heads = [...doc.querySelectorAll(".post-head .cmd")];
+  if (heads.length && root.classList.contains("cd-in")) {
+    const done = () => root.classList.remove("cd-in", "cd-1");
     try { sessionStorage.removeItem("cd"); } catch (e) {}
-    setTimeout(done, 3000);
-    const cursor = doc.createElement("span");
-    cursor.className = "cursor typing";
-    head.after(cursor);
-    type(head, head.dataset.text, 16, 27).then(() => sleep(200)).then(() => { cursor.remove(); done(); });
+    setTimeout(done, 4000);
+    let skipped = false;
+    ["keydown", "pointerdown"].forEach((ev) => addEventListener(ev, () => { skipped = true; }, { once: true }));
+    (async () => {
+      for (const [i, head] of heads.entries()) {
+        const cursor = doc.createElement("span");
+        cursor.className = "cursor typing";
+        head.textContent = "";
+        head.after(cursor);
+        await type(head, head.dataset.text, 16, 27, Infinity, () => skipped);
+        await sleep(skipped ? 0 : 200);
+        cursor.remove();
+        if (!i) root.classList.add("cd-1");
+      }
+      done();
+    })();
   }
 
   // Code blocks: language tag, copy button, fold when long
@@ -161,7 +217,7 @@
   doc.querySelectorAll("figure.highlight").forEach((fig) => {
     const lang = fig.querySelector("code[data-lang]")?.dataset.lang || "";
     const shell = /^(bash|sh|shell|shell-session|console|zsh)$/.test(lang);
-    const codeEl = fig.querySelector("td.code pre") || fig.querySelector("pre");
+    const codeEl = fig.querySelector("td.code pre") || fig.querySelector("pre code");
 
     if (shell) {
       fig.querySelectorAll("span.nv").forEach((el) => {
@@ -172,7 +228,7 @@
 
     const tools = doc.createElement("div");
     tools.className = "code-tools";
-    if (lang) tools.appendChild(Object.assign(doc.createElement("span"), { textContent: `[${lang}]` }));
+    if (lang) tools.appendChild(Object.assign(doc.createElement("span"), { textContent: lang }));
     const copy = doc.createElement("button");
     copy.type = "button";
     copy.textContent = "[copy]";
@@ -192,11 +248,21 @@
         setTimeout(() => { copy.textContent = "[copy]"; }, 1400);
       } catch (e) {}
     });
+    const file = codeEl.dataset.download || fig.querySelector("code[data-download]")?.dataset.download;
+    if (file) tools.appendChild(Object.assign(doc.createElement("a"), { href: file, textContent: "[download]", download: file.split("/").pop() }));
     tools.appendChild(copy);
     fig.prepend(tools);
 
     const lines = codeEl.textContent.replace(/\n$/, "").split("\n").length;
     const outer = fig.querySelector(":scope > pre");
+    if (!shell && lang !== "pgp" && outer) {
+      const nums = doc.createElement("span");
+      nums.className = "lineno";
+      nums.setAttribute("aria-hidden", "true");
+      nums.textContent = Array.from({ length: lines }, (_, i) => i + 1).join("\n");
+      outer.classList.add("numbered");
+      outer.prepend(nums);
+    }
     if (lines <= FOLD_AT || !outer) return;
     const lh = parseFloat(getComputedStyle(codeEl).lineHeight) || 23;
     fig.style.setProperty("--collapsed-h", `${Math.round(lh * FOLD_TO + 20)}px`);

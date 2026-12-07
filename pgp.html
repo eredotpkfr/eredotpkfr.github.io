@@ -1,0 +1,16 @@
+---
+title: ~/pgp
+layout: default
+permalink: /pgp
+readme: true
+---
+{%- capture key %}{% include_relative pgp.asc %}{% endcapture -%}
+<div class="post-head who-head">
+  <div class="line">{% include prompt.html cwd="~/pgp" %} <span class="cmd" data-text="less README.md">less README.md</span></div>
+</div>
+<div class="post-body">
+<h1 id="fingerprint">Fingerprint</h1>
+<p>{{ site.data.pgp.type }} <code>{{ site.data.pgp.fingerprint }}</code></p>
+<h1 id="key">Key</h1>
+<figure class="highlight"><pre><code class="language-text" data-lang="pgp" data-download="{{ '/pgp.asc' | relative_url }}">{{ key | strip | escape }}</code></pre></figure>
+</div>

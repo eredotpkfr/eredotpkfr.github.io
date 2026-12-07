@@ -3,7 +3,7 @@ layout: default
 ---
 {%- capture cwd -%}~/projects/{{ page.title }}{%- endcapture -%}
 <div class="post-head">
-  <div class="line">{% include prompt.html cwd=cwd %} <span class="cmd" data-text="cat README.md">cat README.md</span></div>
+  <div class="line">{% include prompt.html cwd=cwd %} <span class="cmd" data-text="less README.md">less README.md</span></div>
   <div class="meta"><span>{{ page.date | date: "%Y-%m-%d" }}</span>{%- if page.tags.size > 0 -%}<span>{{ page.tags | slice: 0, 5 | join: " " }}</span>{%- endif -%}</div>
 </div>
 

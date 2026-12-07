@@ -37,7 +37,7 @@
   const cursor = Object.assign(document.createElement("span"), { className: "cursor" });
   const finalCmd = term.querySelector(".final .cmd");
   const nav = performance.getEntriesByType("navigation")[0];
-  const restored = nav?.type === "back_forward";
+  const restored = nav?.type === "back_forward" || nav?.type === "reload";
 
   const reveal = (n) => { n.style.visibility = "visible"; };
 
@@ -48,6 +48,7 @@
   }
 
   function showAll() {
+    document.documentElement.classList.remove("booting");
     nodes.forEach(reveal);
     park();
   }
@@ -55,11 +56,34 @@
   let skip = false;
   ["keydown", "pointerdown"].forEach((ev) => addEventListener(ev, () => { skip = true; }, { once: true }));
 
-  const UNITS = [
-    "Started Network Manager.",
-    "Reached target Network is Online.",
-    "Started OpenBSD Secure Shell server.",
-    "Reached target Multi-User System.",
+  // [kind, text, ms]: "o" prints an [ OK ] line, "p" a plain "Starting ..." line
+  const LOG = [
+    ["o", "Finished Load Kernel Modules.", 25],
+    ["o", "Finished Apply Kernel Variables.", 20],
+    ["o", "Mounted Kernel Debug File System.", 20],
+    ["o", "Started Journal Service.", 45],
+    ["o", "Finished Flush Journal to Persistent Storage.", 30],
+    ["o", "Started Rule-based Manager for Device Events and Files.", 35],
+    ["o", "Finished Coldplug All udev Devices.", 80],
+    ["o", "Reached target Local File Systems.", 20],
+    ["o", "Finished Create Volatile Files and Directories.", 25],
+    ["o", "Started Network Time Synchronization.", 30],
+    ["o", "Reached target System Time Synchronized.", 20],
+    ["o", "Started Network Name Resolution.", 30],
+    ["o", "Reached target Network.", 40],
+    ["p", "Starting Login Service...", 15],
+    ["o", "Started Login Service.", 90],
+    ["o", "Started D-Bus System Message Bus.", 20],
+    ["o", "Started Regular background program processing daemon.", 20],
+    ["o", "Started Daily apt download activities.", 15],
+    ["o", "Started Daily apt upgrade and clean activities.", 15],
+    ["o", "Started Unattended Upgrades Shutdown.", 25],
+    ["p", "Starting OpenBSD Secure Shell server...", 15],
+    ["o", "Started OpenBSD Secure Shell server.", 120],
+    ["o", "Reached target Multi-User System.", 25],
+    ["o", "Reached target Graphical Interface.", 20],
+    ["p", "Starting Record Runlevel Change in UTMP...", 15],
+    ["o", "Finished Record Runlevel Change in UTMP.", 80],
   ];
 
   async function boot() {
@@ -70,40 +94,56 @@
 
     const box = Object.assign(document.createElement("div"), { className: "boot" });
     term.prepend(box);
-    const pause = (min, spread) => skip ? 0 : sleep(min + Math.random() * spread);
+    document.documentElement.classList.add("booting");
+    const pause = (ms, spread = 0.6) => skip ? 0 : sleep(ms * (1 - spread / 2 + Math.random() * spread));
 
-    for (const unit of UNITS) {
+    // the console scrolls: drop the oldest lines once the log reaches the bottom of the viewport
+    const print = (...parts) => {
       const row = document.createElement("div");
-      const ok = Object.assign(document.createElement("span"), { className: "ok", textContent: "OK" });
-      row.append("[  ", ok, `  ] ${unit}`);
+      row.append(...parts);
       box.appendChild(row);
-      await pause(110, 90);
+      while (box.children.length > 1 && box.getBoundingClientRect().bottom > innerHeight - 24) box.firstChild.remove();
+      return row;
+    };
+
+    for (const [kind, text, ms] of LOG) {
+      if (kind === "o") print("[  ", Object.assign(document.createElement("span"), { className: "ok", textContent: "OK" }), `  ] ${text}`);
+      else print(`         ${text}`);
+      await pause(ms * 0.7);
     }
-    const login = Object.assign(document.createElement("div"), { textContent: `${term.dataset.host} login: ` });
-    box.appendChild(login);
+
+    print(" ");
+    print(`Ubuntu 24.04.1 LTS ${term.dataset.host} tty1`);
+    print(" ");
+    await pause(120);
+    const login = print(`${term.dataset.host} login: `);
     for (const ch of term.dataset.user) {
-      await pause(70, 60);
+      await pause(70);
       login.textContent += ch;
     }
-    await pause(260, 0);
+    await pause(180);
+    print("Password: ");
+    await pause(300);
     box.remove();
+    document.documentElement.classList.remove("booting");
   }
 
   async function play() {
+    const nap = (ms) => skip ? 0 : sleep(ms);
     for (const n of nodes) {
       const cmd = n.querySelector(".cmd");
       reveal(n);
-      if (!cmd) { await sleep(90); continue; }
+      if (!cmd) { await nap(90); continue; }
 
       const text = cmd.dataset.text;
       cmd.after(cursor);
       if (!text) break;
 
       cursor.classList.add("typing");
-      await sleep(325);
-      await type(cmd, text, 20, 40, 1175 / text.length);
+      await nap(325);
+      await type(cmd, text, 20, 40, 1175 / text.length, () => skip);
       cursor.classList.remove("typing");
-      await sleep(200);
+      await nap(200);
     }
     park();
   }

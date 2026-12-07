@@ -1,4 +1,8 @@
 <footer>
-  <span><a href="https://github.com/{{ site.github }}/" target="_blank" rel="noopener">github</a> | <a href="{{ '/pgp.txt' | relative_url }}" target="_blank" rel="noopener">pgp</a></span>
+  <span><a href="https://github.com/{{ site.github }}/" target="_blank" rel="noopener">github</a></span>
+  {%- if page.layout == "post" or page.readme -%}
+  <span class="eof less">README.md (END)</span>
+  {%- else -%}
   <span class="eof">-- EOF --</span>
+  {%- endif %}
 </footer>

@@ -1,7 +1,7 @@
 <header>
   <div class="menu">
     <div class="ps1-wrap">
-      <a class="ps1" href="{{ '/' | relative_url }}">{{ site.terminal.user }}<em>@</em>{{ site.terminal.host }}<em>:{% if page.layout == "post" %}~/projects/{{ page.title }}{% else %}~{% endif %}#</em></a><span class="ps1-cmd"></span></div>
+      <a class="ps1" href="{{ '/' | relative_url }}">{{ site.terminal.user }}<em>@</em>{{ site.terminal.host }}<em>:{% if page.layout == "post" or page.layout == "default" %}{{ tpath }}{% else %}~{% endif %}#</em></a><span class="ps1-cmd"></span></div>
     <ul>
       {%- for path in site.header_pages -%}
         {%- assign my_page = site.pages | where: "path", path | first -%}

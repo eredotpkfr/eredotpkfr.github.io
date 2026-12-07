@@ -7,14 +7,18 @@ github: eredotpkfr
 terminal:
   user: root
   host: eredotpkfr
-career_since: 2020-01
+career_since: 2019-11
 
 header_pages:
   - index.markdown
+  - pgp.html
   - whoami.markdown
 
 plugins:
   - jekyll-seo-tag
+
+include:
+  - .well-known
 
 sass:
   style: compressed

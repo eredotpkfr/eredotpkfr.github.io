@@ -1,0 +1,13 @@
+---
+layout: null
+permalink: /whoami.txt
+---
+{%- assign who = site.terminal.user | append: "@" | append: site.terminal.host -%}
+{%- assign dashes = "────────────────────────────────────────────────────────────────" -%}
+{{ who }}
+{{ dashes | slice: 0, who.size }}
+Full Name: {{ site.data.whoami.name }}
+Languages: {{ site.data.whoami.languages }}
+Focus:     {{ site.data.whoami.focus }}
+GitHub:    github.com/{{ site.github }}
+Blog:      {{ site.data.whoami.blog }}

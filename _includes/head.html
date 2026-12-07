@@ -11,19 +11,30 @@
     (function (root) {
       var themes = [{% for t in site.data.themes %}{"id":"{{ t.id }}","bg":"{{ t.bg }}","sw":"{{ t.primary }}"}{% unless forloop.last %},{% endunless %}{% endfor %}];
       window.eredot = { themes: themes };
+      var icon = document.createElement("link");
+      icon.rel = "icon";
+      icon.type = "image/svg+xml";
+      icon.setAttribute("sizes", "any");
+      window.eredot.icon = function (t) {
+        var c = t.sw;
+        icon.href = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="' + t.bg + '"/><path d="M8 10l8 6-8 6M18 23h7" fill="none" stroke="' + c + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+      };
+      document.head.appendChild(icon);
+      window.eredot.icon(themes[0]);
       root.classList.add("js");
       try {
         var saved = themes.filter(function (t) { return t.id === localStorage.getItem("theme"); })[0];
         if (saved && saved !== themes[0]) {
           root.setAttribute("data-theme", saved.id);
           document.querySelector('meta[name="theme-color"]').content = saved.bg;
+          window.eredot.icon(saved);
         }
         if (sessionStorage.getItem("cd") === location.pathname) root.classList.add("cd-in");
       } catch (e) {}
     })(document.documentElement);
   </script>
   <link rel="shortcut icon" type="image/x-icon" href="{{ "/favicon.ico" | relative_url }}">
-  <title>{{ page.title }}</title>
+  <title>{{ site.terminal.user }}@{{ site.terminal.host }}: {{ tpath }}</title>
   {%- seo title=false -%}
   <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
   <script src="{{ "/assets/js/site.js" | relative_url }}" defer></script>
