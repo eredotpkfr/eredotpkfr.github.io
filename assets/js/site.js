@@ -72,7 +72,7 @@
   // tmux window list: every page visited in this session is a window
   const win = bar.querySelector(".t-win");
   const here = location.pathname;
-  const winName = doc.body.dataset.win || "bash";
+  const winName = (doc.body.dataset.win || "bash").replace(/^(.{15}).+$/, "$1…");
   let wins = [{ p: here, n: winName }];
   let prev = "";
 
@@ -210,6 +210,30 @@
       done();
     })();
   }
+
+  // Fenced blocks (```lang) get the same markup as {% highlight %} blocks
+  doc.querySelectorAll("div.highlighter-rouge").forEach((div) => {
+    const code = div.querySelector("pre code");
+    if (!code) return;
+    const lang = div.className.match(/language-(\S+)/)?.[1];
+    if (lang && lang !== "plaintext") code.dataset.lang = lang;
+    const fig = doc.createElement("figure");
+    fig.className = "highlight";
+    fig.appendChild(doc.createElement("pre")).appendChild(code);
+    div.replaceWith(fig);
+  });
+
+  // Fenced blocks (```lang) get the same markup as {% highlight %} blocks
+  doc.querySelectorAll("div.highlighter-rouge").forEach((div) => {
+    const code = div.querySelector("pre code");
+    if (!code) return;
+    const lang = div.className.match(/language-(\S+)/)?.[1];
+    if (lang && lang !== "plaintext") code.dataset.lang = lang;
+    const fig = doc.createElement("figure");
+    fig.className = "highlight";
+    fig.appendChild(doc.createElement("pre")).appendChild(code);
+    div.replaceWith(fig);
+  });
 
   // Code blocks: language tag, copy button, fold when long
   const FOLD_AT = 28;

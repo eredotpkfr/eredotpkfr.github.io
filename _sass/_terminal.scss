@@ -112,7 +112,7 @@ main ul:not(.post-list) ul { padding-left: 0; }
 .post-total { color: var(--dim-color); }
 .post-list { margin: 0; }
 :not(.menu) > ul.post-list > li:before { content: none; }
-.post-list li { white-space: pre-wrap; padding: 0 6px 0 3ch; margin: 0 -6px 0 -3ch; }
+.post-list li { white-space: pre-wrap; overflow-wrap: anywhere; padding: 0 6px 0 3ch; margin: 0 -6px 0 -3ch; }
 .post-list li:hover { background: color-mix(in srgb, var(--base-color) 6%, transparent); }
 .post-list .meta { color: var(--dim-color); }
 .post-list a { color: var(--accent-color); font-weight: bold; border: 0; }
@@ -150,6 +150,7 @@ body { padding-bottom: calc(34px + env(safe-area-inset-bottom)); }
 .tmux .t-win { color: var(--accent-color); min-width: 0; overflow: hidden; white-space: nowrap; }
 .tmux .t-msg { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--base-color); }
 .tmux .t-right > * + * { margin-left: 14px; }
+.tmux .t-path { display: inline-block; max-width: 28ch; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
 .tmux .t-theme { font: inherit; color: var(--accent-color); background: none; border: 0; padding: 0; cursor: pointer; }
 .tmux .t-theme:hover, .tmux .t-theme[aria-expanded="true"] { color: var(--primary-color); }
 .theme-menu { position: fixed; z-index: 6; right: max(18px, calc((100vw - 750px) / 2 + 18px)); bottom: calc(30px + env(safe-area-inset-bottom)); display: none; min-width: 168px; max-height: calc(100vh - 56px - env(safe-area-inset-bottom)); overflow-y: auto; padding: 0 0 4px; background: var(--surface-deep); border: var(--border); font-size: 12px; line-height: 22px; }
@@ -221,7 +222,7 @@ figure.highlight.is-collapsed > pre { max-height: var(--collapsed-h); overflow: 
 .tmux .t-msg .cursor { width: 7px; height: 12px; vertical-align: middle; }
 .post-list li.dim { opacity: 0.28; }
 
-.term .ls-names { white-space: pre-wrap; }
+.term .ls-names { white-space: pre-wrap; overflow-wrap: anywhere; }
 .term .ls-names a { color: var(--accent-color); font-weight: bold; border: 0; }
 .term .ls-names a:hover { color: var(--primary-color); }
 

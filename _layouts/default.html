@@ -1,7 +1,7 @@
-{%- if page.layout == "post" -%}{%- assign tpath = "~/projects/" | append: page.title -%}{%- assign wname = page.title -%}
+{%- if page.layout == "post" -%}{%- assign wname = page.title | escape -%}{%- assign tpath = "~/projects/" | append: wname -%}
 {%- elsif page.nf -%}{%- assign tpath = "~" -%}{%- assign wname = "404" -%}
 {%- elsif page.layout == "home" -%}{%- assign tpath = "~/projects" -%}{%- assign wname = "home" -%}
-{%- else -%}{%- assign wname = page.title | remove_first: "~/" | remove: "/" -%}{%- assign tpath = "~/" | append: wname -%}{%- endif -%}
+{%- else -%}{%- assign wname = page.title | remove_first: "~/" | remove: "/" | escape -%}{%- assign tpath = "~/" | append: wname -%}{%- endif -%}
 <!DOCTYPE html>
 <html lang="{{ page.lang | default: site.lang | default: "en" }}">
 
