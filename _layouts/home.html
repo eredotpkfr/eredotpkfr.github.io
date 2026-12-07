@@ -2,16 +2,21 @@
 layout: default
 ---
 
+{%- if page.nf %}{% assign cwd = "~" %}{% else %}{% assign cwd = "~/projects" %}{% endif -%}
+<div class="term" data-user="{{ site.terminal.user }}" data-host="{{ site.terminal.host }}"{% if page.nf %} data-home{% endif %}>
 {{ content }}
-{% assign contentwonl = content | strip_newlines %} {% unless contentwonl == ""  %} <br /> {% endunless %} <!-- add line break if there is any content -->
-
-{%- if site.posts.size > 0 -%}
-  <ul>
+{%- if page.nf -%}
+{%- assign sorted = site.posts | sort: "title" -%}
+<div class="out ls-names">{% for post in sorted %}<a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>{% unless forloop.last %}{{ "  " }}{% endunless %}{% endfor %}</div>
+{%- elsif site.posts.size > 0 -%}
+<div class="out listing">
+  <div class="post-total">total {{ site.posts.size }}</div>
+  <ul class="post-list">
     {%- for post in site.posts -%}
-    <li>
-      {%- assign date_format = "%Y-%m-%d" -%}
-      [ {{ post.date | date: date_format }} ] <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-    </li>
+    <li><span class="meta">drwxr-xr-x <span class="sm-hide">2 root root 4096 </span><span class="ls-date" data-ts="{{ post.date | date: '%s' }}" data-recent="{{ post.date | date: '%b %e %H:%M' }}" data-old="{{ post.date | date: '%b %e  %Y' }}">{{ post.date | date: "%b %e  %Y" }}</span> </span><a href="{{ post.url | relative_url }}">{{ post.title | escape }}/</a></li>
     {%- endfor -%}
   </ul>
+</div>
 {%- endif -%}
+<div class="line final">{% include prompt.html cwd=cwd %} <span class="cmd" data-text=""></span></div>
+</div>

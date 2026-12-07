@@ -1,0 +1,9 @@
+---
+layout: null
+permalink: /.well-known/security.txt
+---
+Contact: https://github.com/{{ site.github }}
+Expires: {{ "now" | date: "%s" | plus: 31536000 | date: "%Y-%m-%dT%H:%M:%SZ" }}
+Encryption: {{ "/pgp.asc" | absolute_url }}
+Preferred-Languages: en, tr
+Canonical: {{ "/.well-known/security.txt" | absolute_url }}

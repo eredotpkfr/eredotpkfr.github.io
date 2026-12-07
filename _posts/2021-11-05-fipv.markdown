@@ -3,31 +3,30 @@ layout: post
 title:  "fipv"
 date:   2021-11-05 10:26:23 +0300
 categories: projects
-tags: fast validation validator validate ipv4 ipv6 ipv6_cidr ipv4_cidr 
+description: "Fast IP validator written in C and shipped as a Python module"
+tags: ipv4 ipv6 validator c python
 ---
-![Test](https://github.com/eredotpkfr/fipv/actions/workflows/python-package-test.yml/badge.svg) ![PyPI](https://img.shields.io/pypi/v/fipv) ![PyPI - Python Version](https://img.shields.io/pypi/pyversions/fipv) ![License: MIT](https://img.shields.io/badge/license-MIT-informational.svg) ![Stars](https://img.shields.io/github/stars/eredotpkfr/fipv?style=social)
+![Test](https://github.com/eredotpkfr/fipv/actions/workflows/python-package-test.yml/badge.svg){: width="101" height="20"} ![PyPI](https://img.shields.io/pypi/v/fipv){: width="78" height="20"} ![PyPI - Python Version](https://img.shields.io/pypi/pyversions/fipv){: width="266" height="20"} ![License: MIT](https://img.shields.io/badge/license-MIT-informational.svg){: width="78" height="20"} ![Stars](https://img.shields.io/github/stars/eredotpkfr/fipv?style=social){: width="82" height="20"}
+{: .badges}
 
-# fipv
-`fipv` (fast ip validator) is a python package build with `C` language. Simply it includes basic IP address validator functions as a `C` function, so works faster than others. Following `C` functions available on this package:
+<p class="links">
+    <a href="#install">Install</a> • <a href="#usage">Usage</a> • <a href="#test-benchmark-2021-10-07">Benchmark</a> • <a href="https://www.erdoganyoksul.com/fipv/">Doc</a> • <a href="https://www.github.com/eredotpkfr/fipv">GitHub</a>
+</p>
+`fipv` (fast ip validator) is a python package build with `C` language. Simply it includes basic IP address validator functions as a `C` function, so works faster than others. Also available on [pypi.org](https://pypi.org/project/fipv/)
 
-- ipv4
-- ipv4_cidr
-- ipv6
-- ipv6_cidr
+# Features
+- Fast `C` based implementation with minimal RAM usage
+- Validate `IPv4`, `IPv4 CIDR`, `IPv6` and `IPv6 CIDR` addresses
+- Can be used on bulk IP data
+- Easy-to-follow documentation and package references on [github pages](https://www.erdoganyoksul.com/fipv/)
 
-Can be used on bulk IP data. You can find detailed test benchmark at below. Also available on [pypi.org](https://pypi.org/project/fipv/) and [github.com](https://www.github.com/eredotpkfr/fipv)
-
-## Installation
-`fipv` can be installed easly with `pip3`. It requires `Python 3.7+`
-
-{% highlight bash linenos %}
+# Install
+{% highlight bash %}
 $ pip3 install fipv
 {% endhighlight %}
 
-## Usage
-{% highlight python linenos %}
-#!/usr/bin/python3
-
+# Usage
+{% highlight python %}
 import fipv
 
 # Basic C validation functions
@@ -44,7 +43,7 @@ valids = [ip for ip in ips if fipv.ipv4(ip)]
 print(len(valids))  # 1000000
 {% endhighlight %}
 
-## Test Benchmark (2021-10-07)
+# Test Benchmark (2021-10-07)
 In this test, it was tested validation speed and average RAM usage with different python validators and different data types. Finally results saved to below table.<br/><br/>
 
 <b>Test Duration:</b> Used linux `time` command for determine execution time of script.
@@ -305,6 +304,6 @@ In this test, it was tested validation speed and average RAM usage with differen
   </tbody>
 </table>
 
-## Contact
+# Contact
 Blog - [erdoganyoksul.com](https://www.erdoganyoksul.com)
 Mail - erdoganyoksul3@gmail.com

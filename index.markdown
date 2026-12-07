@@ -1,8 +1,10 @@
 ---
-title: /
+title: ~/
 layout: home
 permalink: /
 ---
-<link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
-<b><center>There's no place like <span style="color: #17ff00;">127.0.0.1</span></center></b>
-<b><center>My crime is that of <span style="color: #17ff00;">curiosity</span></center></b>
+<div class="out motd">Last login: <span id="lastlogin"></span> from 127.0.0.1</div>
+<div class="line">{% include prompt.html cwd="~" %} <span class="cmd" data-text="cat .manifesto">cat .manifesto</span></div>
+<div class="out banner"><div><span class="bd cr">⌜</span> There's no place like <b class="hl">127.0.0.1</b> <span class="bd cr">⌝</span></div><div><span class="bd cr">⌞</span>  My crime is that of <b class="hl">curiosity</b>  <span class="bd cr">⌟</span></div></div>
+<div class="line">{% include prompt.html cwd="~" %} <span class="cmd" data-text="cd projects">cd projects</span></div>
+<div class="line">{% include prompt.html cwd="~/projects" %} <span class="cmd" data-text='ls -lF | sed "1c total $(ls | wc -l)"'>ls -lF | sed "1c total $(ls | wc -l)"</span></div>

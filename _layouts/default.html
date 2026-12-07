@@ -1,9 +1,13 @@
+{%- if page.layout == "post" -%}{%- assign wname = page.title | escape -%}{%- assign tpath = "~/projects/" | append: wname -%}
+{%- elsif page.nf -%}{%- assign tpath = "~" -%}{%- assign wname = "404" -%}
+{%- elsif page.layout == "home" -%}{%- assign tpath = "~/projects" -%}{%- assign wname = "home" -%}
+{%- else -%}{%- assign wname = page.title | remove_first: "~/" | remove: "/" | escape -%}{%- assign tpath = "~/" | append: wname -%}{%- endif -%}
 <!DOCTYPE html>
 <html lang="{{ page.lang | default: site.lang | default: "en" }}">
 
   {%- include head.html -%}
 
-  <body>
+  <body data-host="{{ site.terminal.host }}" data-win="{{ wname }}">
     <div class="container">
 
       {%- include header.html -%}
@@ -15,5 +19,15 @@
     {%- include footer.html -%}
 
     </div>
+
+    <div class="tmux">
+      <div class="inner">
+        <span class="t-sess">[{{ site.terminal.host }}]</span>
+        <span class="t-win">0:{{ wname }}*</span>
+        <span class="t-msg"></span>
+        <span class="t-right"><button type="button" class="t-theme" aria-haspopup="listbox" aria-label="Choose theme"></button><span class="t-path">{{ tpath }}</span><span class="t-pos"></span><span class="t-clock"><span class="t-time"></span><span class="t-date"></span></span></span>
+      </div>
+    </div>
+
   </body>
 </html>
