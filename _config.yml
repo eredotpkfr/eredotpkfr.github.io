@@ -1,18 +1,17 @@
-# Example Site settings
+title: eredotpkfr
+description: Projects and notes of eredotpkfr, a software engineer working on cyber security and CTI
+url: https://www.erdoganyoksul.com
+baseurl:
 
-#google_analytics: UA-NNNNNNNN-N
+github: eredotpkfr
+terminal:
+  user: root
+  host: eredotpkfr
+career_since: 2020-01
 
 header_pages:
   - index.markdown
-  - turkish.markdown
-  - english.markdown
   - whoami.markdown
-
-footer: '<a href="https://github.com/eredotpkfr/" target="_blank">github</a> | <a href="https://www.erdoganyoksul.com/pgp.txt" target="_blank">pgp</a>'
-description: Projects and notes of eredotpkfr, a software engineer working on cyber security and CTI
-baseurl:
-style: dark # dark (default) or light
-listen_for_clients_preferred_style: false # true or false (default)
 
 plugins:
   - jekyll-seo-tag

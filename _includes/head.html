@@ -1,31 +1,33 @@
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#111513">
-  <style>html { background: #111513; color-scheme: dark; } html[data-theme="amber"] { background: #14110d; } html[data-theme="nord"] { background: #2e3440; } html[data-theme="gruvbox"] { background: #1d2021; } html[data-theme="rosepine"] { background: #191724; }</style>
+  <meta name="theme-color" content="{{ site.data.themes[0].bg }}">
   <link rel="preload" href="{{ "/assets/fonts/source-code-pro-latin.woff2" | relative_url }}" as="font" type="font/woff2" crossorigin>
   {%- if page.layout == "post" -%}
   <link rel="preconnect" href="https://img.shields.io" crossorigin>
   {%- endif -%}
   <script>
-    document.documentElement.classList.add("js");
-    try { var t = localStorage.getItem("theme"); if (/^(amber|nord|gruvbox|rosepine)$/.test(t)) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
-    try { if (sessionStorage.getItem("cd") === location.pathname) document.documentElement.classList.add("cd-in"); } catch (e) {}
+    (function (root) {
+      var themes = [{% for t in site.data.themes %}{"id":"{{ t.id }}","bg":"{{ t.bg }}","sw":"{{ t.primary }}"}{% unless forloop.last %},{% endunless %}{% endfor %}];
+      window.eredot = { themes: themes };
+      root.classList.add("js");
+      try {
+        var saved = themes.filter(function (t) { return t.id === localStorage.getItem("theme"); })[0];
+        if (saved && saved !== themes[0]) {
+          root.setAttribute("data-theme", saved.id);
+          document.querySelector('meta[name="theme-color"]').content = saved.bg;
+        }
+        if (sessionStorage.getItem("cd") === location.pathname) root.classList.add("cd-in");
+      } catch (e) {}
+    })(document.documentElement);
   </script>
   <link rel="shortcut icon" type="image/x-icon" href="{{ "/favicon.ico" | relative_url }}">
   <title>{{ page.title }}</title>
   {%- seo title=false -%}
-
-  {%- if site.listen_for_clients_preferred_style -%}
-    <link rel="stylesheet" type="text/css" href="{{ "/assets/main.css" | relative_url }}">
-  {%- else -%}
-    {%- if site.style == 'light' -%}
-     <link rel="stylesheet" type="text/css" href="{{ "/assets/main-light.css" | relative_url }}">
-   {%- else -%}
-      <link rel="stylesheet" type="text/css" href="{{ "/assets/main-dark.css" | relative_url }}">
-    {%- endif -%}
-  {%- endif -%}
+  <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
   <script src="{{ "/assets/js/site.js" | relative_url }}" defer></script>
+  {%- if page.layout == "home" %}
+  <script src="{{ "/assets/js/home.js" | relative_url }}" defer></script>
+  {%- endif %}
 </head>

@@ -1,39 +1,12 @@
 ---
 layout: default
 ---
+{%- capture cwd -%}~/projects/{{ page.title }}{%- endcapture -%}
 <div class="post-head">
-  <div class="line"><span class="prompt">root<em>@</em>eredotpkfr<em>:~/projects/{{ page.title }}#</em></span> <span class="cmd" data-text="cat README.md">cat README.md</span></div>
+  <div class="line">{% include prompt.html cwd=cwd %} <span class="cmd" data-text="cat README.md">cat README.md</span></div>
   <div class="meta"><span>{{ page.date | date: "%Y-%m-%d" }}</span>{%- if page.tags.size > 0 -%}<span>{{ page.tags | slice: 0, 5 | join: " " }}</span>{%- endif -%}</div>
 </div>
 
 <div class="post-body">
 {{ content }}
 </div>
-
-<script>
-(function () {
-  var root = document.documentElement;
-  if (!root.classList.contains("cd-in")) return;
-
-  function done() { root.classList.remove("cd-in"); }
-  try { sessionStorage.removeItem("cd"); } catch (e) {}
-  setTimeout(done, 3000);
-
-  var cmd = document.querySelector(".post-head .cmd");
-  var text = cmd.getAttribute("data-text");
-  var cursor = document.createElement("span");
-  cursor.className = "cursor typing";
-  cmd.textContent = "";
-  cmd.after(cursor);
-
-  var i = 0;
-  (function tick() {
-    if (i < text.length) {
-      cmd.textContent += text[i++];
-      setTimeout(tick, 16 + Math.random() * 27);
-    } else {
-      setTimeout(function () { cursor.remove(); done(); }, 200);
-    }
-  })();
-})();
-</script>

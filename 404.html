@@ -4,6 +4,6 @@ layout: home
 title: 404
 nf: true
 ---
-<div class="line"><span class="prompt">root<em>@</em>eredotpkfr<em>:~#</em></span> <span class="cmd" data-nf="cd " data-text="cd requested-page">cd requested-page</span></div>
+<div class="line">{% include prompt.html cwd="~" %} <span class="cmd" data-nf="cd " data-text="cd requested-page">cd requested-page</span></div>
 <div class="out">bash: cd: <span class="nf-path">requested-page</span>: No such file or directory</div>
-<div class="line"><span class="prompt">root<em>@</em>eredotpkfr<em>:~#</em></span> <span class="cmd" data-text="ls ~/projects">ls ~/projects</span></div>
+<div class="line">{% include prompt.html cwd="~" %} <span class="cmd" data-text="ls ~/projects">ls ~/projects</span></div>

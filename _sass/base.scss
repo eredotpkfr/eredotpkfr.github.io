@@ -1,68 +1,30 @@
 @charset "utf-8";
 
-/**
- * Style variables
- */
-$base-font-family:     'Source Code Pro', monospace !default;
-$base-font-size:       14px !default;
-$mobile-font-size:     14px !default;
-$base-line-height:     1.5 !default;
-$container-width:      100% !default;
-$container-max-width:  750px !default;
+$base-font-family: 'Source Code Pro', monospace;
+$base-font-size: 14px;
+$base-line-height: 1.5;
+$container-max-width: 750px;
 
-/**
- * Global
- */
-body { background-color: var(--background-color); margin: 0 auto;  padding: 0;  font-family: $base-font-family;  font-size: $base-font-size;  color: var(--text-color);  text-align: left;  line-height: $base-line-height !important; }
-h1, h2, h3, h4, h5, h6 { font-size: $base-font-size;  margin: 0px;  margin-top: 22px;  font-weight: bold;  color: var(--accent-color); }
-p, ul, ol { margin: 0px;  color: var(--text-color); }
-a { text-decoration: underline;  color: var(--link-color); }
-a:hover { color: var(--background-color); background-color: var(--base-color); }
-.primary-text { color: var(--primary-color); }
-/*h1:before { content: "#";  margin-right: 9px; }
-h2:before { content: "##";  margin-right: 9px; }
-h3:before { content: "###";  margin-right: 9px; }
-h4:before { content: "####";  margin-right: 9px; }
-h5:before { content: "#####";  margin-right: 9px; }
-h6:before { content: "######";  margin-right: 9px; }*/
+body { background-color: var(--background-color); margin: 0 auto; padding: 0; font-family: $base-font-family; font-size: $base-font-size; color: var(--text-color); text-align: left; line-height: $base-line-height !important; }
+h1, h2, h3, h4, h5, h6 { font-size: $base-font-size; margin: 22px 0 0; font-weight: bold; color: var(--accent-color); }
+p, ul, ol { margin: 0; color: var(--text-color); }
+a { color: var(--link-color); }
+p { word-wrap: break-word; word-break: break-word; white-space: pre-wrap; }
+::selection { background: var(--selection-background); color: var(--selection-text); }
 
-/**
- * Layout
- */
-.container { width: $container-width;  max-width: $container-max-width;  margin-right: auto;  margin-left: auto; }
-p { word-wrap: break-word;  word-break: break-word;  white-space: pre-wrap; }
-footer { color: var(--text-color);  border-top: var(--border);  margin: 20px auto 15px;  padding-top: 10px;  text-align: right; }
-header { margin-top: 25px;  margin-bottom: 10px; }
-header p { text-align: left;  margin: 0; }
-footer { margin-bottom: 20px; }
+.container { width: 100%; max-width: $container-max-width; margin: 0 auto; }
+header { margin: 25px 0 10px; }
+footer { border-top: var(--border); margin: 20px auto; padding-top: 10px; }
 
-/**
- * Highlight/Markup
- */
-::selection { background: var(--selection-background);  color: var(--selection-text); }
-::-moz-selection { background: var(--selection-background);  color: var(--selection-text); }
-
-/**
- * Lists
- */
-:not(.menu) > ul { list-style: none;  padding-left: 0; }
-:not(.menu) > ul { list-style-type: none; }
-:not(.menu) > ul > li:before { content: "-";  margin-right: 9px; }
-
-/**
- * Header/Navigation
- */
-.menu { border-top: var(--border);  border-bottom: var(--border);  margin-bottom: 25px; }
-.menu ul { margin-top: 12px;  margin-bottom: 12px;  padding-left: 0px;  list-style-type: none;  text-align: right; }
-.menu ul li { display: inline;  margin-left: 10px; }
-.menu ul li a { text-decoration: none;  color: var(--text-color); }
-.menu ul li a:hover { text-decoration: none; color: var(--background-color); background-color: var(--base-color); }
+:not(.menu) > ul { list-style: none; padding-left: 0; }
+.menu { border-top: var(--border); border-bottom: var(--border); margin-bottom: 25px; }
+.menu ul { margin: 12px 0; padding-left: 0; list-style-type: none; text-align: right; }
+.menu ul li { display: inline; margin-left: 10px; }
+.menu ul li a { text-decoration: none; color: var(--text-color); }
 
 /**
  * Code and syntax highlighting
  */
-.lineno { color: var(--code-color-1); margin-right: 15px; }
-figure.highlight { margin: 5px 0; }
 pre { background-color: var(--background-color);  border: none;  padding: 0;  margin: 0;  overflow: auto;  font-size: $base-font-size;  color: var(--text-color);  line-height: 1.7 !important;  font-family: $base-font-family !important; tab-size: 4; }
 .highlight .hll { background-color: var(--code-color-2); }
 .highlight .c { color: var(--code-color-1); font-style: italic } /* Comment */

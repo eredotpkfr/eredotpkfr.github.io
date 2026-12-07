@@ -3,7 +3,7 @@
 
   {%- include head.html -%}
 
-  <body>
+  <body data-host="{{ site.terminal.host }}">
     <div class="container">
 
       {%- include header.html -%}
@@ -18,158 +18,12 @@
 
     <div class="tmux">
       <div class="inner">
-        <span class="t-sess">[eredotpkfr]</span>
+        <span class="t-sess">[{{ site.terminal.host }}]</span>
         <span class="t-win">0:bash*</span>
         <span class="t-msg"></span>
-        <span class="t-right"><button type="button" class="t-theme" aria-haspopup="listbox" aria-label="Choose theme"></button><span class="t-path">{% if page.layout == "post" %}~/projects/{{ page.title }}{% elsif page.layout == "home" %}~/projects{% else %}~{% endif %}</span><span class="t-pos"></span><span class="t-clock"></span></span>
+        <span class="t-right"><button type="button" class="t-theme" aria-haspopup="listbox" aria-label="Choose theme"></button><span class="t-path">{% if page.layout == "post" %}~/projects/{{ page.title }}{% elsif page.layout == "home" %}~/projects{% else %}~{% endif %}</span><span class="t-pos"></span><span class="t-clock"><span class="t-time"></span><span class="t-date"></span></span></span>
       </div>
     </div>
 
-    <script>
-    (function () {
-      var bar = document.querySelector(".tmux");
-      if (!bar) return;
-      var msg = bar.querySelector(".t-msg"), pos = bar.querySelector(".t-pos"), clock = bar.querySelector(".t-clock");
-      var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-      function pad(n) { return (n < 10 ? "0" : "") + n; }
-
-      function tick() {
-        var d = new Date();
-        clock.textContent = pad(d.getHours()) + ":" + pad(d.getMinutes()) + " " + pad(d.getDate()) + "-" + MON[d.getMonth()] + "-" + String(d.getFullYear()).slice(2);
-      }
-      tick();
-      setInterval(tick, 20000);
-
-      function place() {
-        var max = document.documentElement.scrollHeight - window.innerHeight;
-        if (max <= 0) { pos.textContent = "All"; return; }
-        var pct = Math.round(window.scrollY / max * 100);
-        pos.textContent = pct <= 0 ? "Top" : pct >= 99 ? "Bot" : pct + "%";
-      }
-      place();
-      window.addEventListener("scroll", function () { requestAnimationFrame(place); }, { passive: true });
-      window.addEventListener("resize", place);
-
-      function link(e) { return e.target.closest && e.target.closest("a[href]"); }
-      function show(e) { if (bar.hasAttribute("data-busy")) return; var a = link(e); if (a) msg.textContent = "-> " + a.href; }
-      function hide(e) { if (bar.hasAttribute("data-busy")) return; if (link(e)) msg.textContent = ""; }
-      document.addEventListener("mouseover", show);
-      document.addEventListener("mouseout", hide);
-      document.addEventListener("focusin", show);
-      document.addEventListener("focusout", hide);
-    })();
-    </script>
-
-    <script>
-    (function () {
-      if (navigator.connection && navigator.connection.saveData) return;
-      var seen = {};
-      function prefetch(e) {
-        var a = e.target.closest && e.target.closest("a[href]");
-        if (!a || a.origin !== location.origin || a.pathname === location.pathname || seen[a.pathname]) return;
-        seen[a.pathname] = true;
-        var l = document.createElement("link");
-        l.rel = "prefetch";
-        l.href = a.href;
-        document.head.appendChild(l);
-      }
-      document.addEventListener("mouseover", prefetch, { passive: true });
-      document.addEventListener("touchstart", prefetch, { passive: true });
-      document.addEventListener("focusin", prefetch);
-      document.addEventListener("click", prefetch, true);
-    })();
-    </script>
-
-    <script>
-    (function () {
-      document.querySelectorAll("figure.highlight").forEach(function (fig) {
-        var code = fig.querySelector("code[data-lang]");
-        var lang = code ? code.getAttribute("data-lang") : "";
-        var shell = /^(bash|sh|shell|shell-session|console|zsh)$/.test(lang);
-
-        if (shell) {
-          fig.querySelectorAll("span.nv").forEach(function (el) {
-            var prev = el.previousSibling;
-            var atLineStart = !prev || (prev.nodeType === 3 && /\n$/.test(prev.textContent));
-            if (el.textContent === "$ " && atLineStart) el.classList.add("ps");
-          });
-        }
-
-        var tools = document.createElement("div");
-        tools.className = "code-tools";
-        if (lang) { var tag = document.createElement("span"); tag.textContent = "[" + lang + "]"; tools.appendChild(tag); }
-
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.textContent = "[copy]";
-        btn.addEventListener("click", function () {
-          var src = fig.querySelector("td.code pre") || fig.querySelector("pre");
-          var text = src.textContent.replace(/\n$/, "");
-          if (shell) text = text.replace(/^\$ /gm, "");
-          var done = function () { btn.textContent = "[copied]"; setTimeout(function () { btn.textContent = "[copy]"; }, 1400); };
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(done, function () {});
-          } else {
-            var ta = document.createElement("textarea");
-            ta.value = text; document.body.appendChild(ta); ta.select();
-            try { document.execCommand("copy"); done(); } catch (e) {}
-            ta.remove();
-          }
-        });
-        tools.appendChild(btn);
-        fig.insertBefore(tools, fig.firstChild);
-      });
-    })();
-    </script>
-
-    <script>
-    (function () {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      document.addEventListener("click", function (e) {
-        var a = e.target.closest && e.target.closest("a[href]");
-        if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        if (a.target && a.target !== "_self") return;
-        if (a.origin !== location.origin || a.hasAttribute("download")) return;
-        if (a.pathname === location.pathname && a.search === location.search) return;
-        e.preventDefault();
-
-        if (a.closest(".menu ul")) { typeAndGo(a); return; }
-
-        document.body.classList.add("leaving");
-        setTimeout(function () { location.href = a.href; }, 140);
-      });
-
-      var typing = false;
-      function typeAndGo(a) {
-        if (typing) return;
-        typing = true;
-
-        var cmd = document.querySelector(".term .final .cmd") || document.querySelector(".ps1-cmd");
-        var cursor = document.querySelector(".cursor") || document.createElement("span");
-        cursor.className = "cursor typing";
-        cmd.textContent = "";
-        cmd.after(cursor);
-
-        var text = a.pathname === "/" ? "cd ~/" : "cat " + a.textContent.trim();
-        var i = 0;
-        (function tick() {
-          if (i < text.length) {
-            cmd.textContent += text[i++];
-            setTimeout(tick, 22 + Math.random() * 36);
-          } else {
-            setTimeout(function () { document.body.classList.add("leaving"); location.href = a.href; }, 225);
-          }
-        })();
-      }
-
-      window.addEventListener("pageshow", function (e) {
-        document.body.classList.remove("leaving");
-        if (!e.persisted) return;
-        typing = false;
-        var slot = document.querySelector(".ps1-cmd");
-        if (slot) { slot.textContent = ""; var c = slot.nextElementSibling; if (c && c.classList.contains("cursor")) c.remove(); }
-      });
-    })();
-    </script>
   </body>
 </html>

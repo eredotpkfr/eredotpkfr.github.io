@@ -1,15 +1,24 @@
 ---
-# Only the main Sass file needs front matter (the dashes are enough)
 ---
 
-@use "sass:meta";
 @use "fonts";
-@use "light";
+@use "theme";
 @use "base";
 @use "terminal";
-@use "themes";
-@use "dark";
 
-@media (prefers-color-scheme: dark) {
-	@include meta.load-css("dark");
+{% for t in site.data.themes -%}
+{% if forloop.first %}:root, {% endif %}html[data-theme="{{ t.id }}"] {
+  --background-color: {{ t.bg }};
+  --base-color: {{ t.fg }};
+  --dim-color: {{ t.dim }};
+  --primary-color: {{ t.primary }};
+  --accent-color: {{ t.accent }};
+  --link-color: {{ t.link }};
+  --red: {{ t.red }};
+  --yellow: {{ t.yellow }};
+  --keyword: {{ t.keyword }};
+  --cyan: {{ t.cyan }};
+  --orange: {{ t.orange }};
+  --green: {{ t.green }};
 }
+{% endfor %}

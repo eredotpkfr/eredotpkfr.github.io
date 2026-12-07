@@ -1,0 +1,28 @@
+:root {
+  --text-color: var(--base-color);
+  --border: dashed 1px color-mix(in srgb, var(--base-color) 22%, transparent);
+  --selection-background: color-mix(in srgb, var(--primary-color) 30%, transparent);
+  --selection-text: color-mix(in srgb, var(--base-color) 70%, white);
+  --surface: color-mix(in srgb, var(--background-color) 88%, black);
+  --surface-deep: color-mix(in srgb, var(--background-color) 76%, black);
+  --bg-glow: color-mix(in srgb, var(--background-color) 94%, var(--base-color));
+  --code-bg: rgba(0, 0, 0, 0.1);
+  --code-color-1: var(--dim-color);
+  --code-color-2: color-mix(in srgb, var(--background-color) 90%, var(--primary-color));
+  --code-color-3: var(--red);
+  --code-color-4: color-mix(in srgb, var(--background-color) 85%, var(--red));
+  --code-color-5: var(--keyword);
+  --code-color-6: var(--dim-color);
+  --code-color-7: var(--base-color);
+  --code-color-8: var(--base-color);
+  --code-color-9: var(--yellow);
+  --code-color-10: var(--dim-color);
+  --code-color-11: var(--dim-color);
+  --code-color-12: var(--keyword);
+  --code-color-13: var(--cyan);
+  --code-color-14: var(--orange);
+  --code-color-15: var(--green);
+  --code-color-16: var(--base-color);
+  --code-color-17: var(--base-color);
+  --code-color-18: color-mix(in srgb, var(--dim-color) 45%, var(--background-color));
+}
