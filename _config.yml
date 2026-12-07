@@ -22,3 +22,6 @@ include:
 
 sass:
   style: compressed
+exclude:
+  - README.md
+  - jekyll-theme-console.gemspec
