@@ -162,7 +162,7 @@
 
       if (!a.closest(".menu ul")) {
         doc.body.classList.add("leaving");
-        setTimeout(() => { location.href = a.href; }, 140);
+        setTimeout(() => { location.href = a.href; }, 120);
         return;
       }
       if (typing) return;
@@ -173,8 +173,8 @@
       cursor.className = "cursor typing";
       cmd.after(cursor);
       if (a.pathname !== "/") try { sessionStorage.setItem("cd", a.pathname); } catch (err) {}
-      await type(cmd, `cd ${a.textContent.trim()}`, 22, 36);
-      await sleep(225);
+      await type(cmd, `cd ${a.textContent.trim()}`, 22, 26);
+      await sleep(140);
       go(a.href);
     });
 
@@ -202,8 +202,8 @@
         cursor.className = "cursor typing";
         head.textContent = "";
         head.after(cursor);
-        await type(head, head.dataset.text, 16, 27, Infinity, () => skipped);
-        await sleep(skipped ? 0 : 200);
+        await type(head, head.dataset.text, 18, 24, Infinity, () => skipped);
+        await sleep(skipped ? 0 : 140);
         cursor.remove();
         if (!i) root.classList.add("cd-1");
       }
