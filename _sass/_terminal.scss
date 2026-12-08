@@ -100,7 +100,7 @@ html:not(.js) .motd { display: none; }
 .cursor.typing { animation: none; }
 @keyframes blink { 50% { opacity: 0; } }
 .blurred .cursor { background: none; outline: 1px solid var(--primary-color); outline-offset: -1px; opacity: 1; animation: none; }
-@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+.no-motion .cursor { animation: none; }
 
 /* lists in posts: indented, hanging bullet */
 main ul:not(.post-list) { padding-left: 2ch; }
@@ -140,7 +140,7 @@ footer .eof.less { background: var(--dim-color); color: var(--background-color);
 main, footer { animation: page-in 0.22s steps(8) backwards; }
 body.leaving main, body.leaving footer { visibility: hidden; }
 @keyframes page-in { from { clip-path: inset(0 -40px 100% -40px); } to { clip-path: inset(0 -40px -40px -40px); } }
-@media (prefers-reduced-motion: reduce) { main, footer { animation: none; } }
+.no-motion main, .no-motion footer { animation: none; }
 
 /* tmux-style status bar */
 body { padding-bottom: calc(34px + env(safe-area-inset-bottom)); }
@@ -158,9 +158,11 @@ body { padding-bottom: calc(34px + env(safe-area-inset-bottom)); }
 .theme-menu .tm-title { padding: 0 12px; margin-bottom: 4px; color: var(--dim-color); border-bottom: var(--border); }
 .theme-menu button { display: flex; gap: 8px; width: 100%; padding: 0 12px; font: inherit; color: var(--base-color); background: none; border: 0; text-align: left; cursor: pointer; }
 .theme-menu .tm-mark { width: 1ch; color: var(--primary-color); visibility: hidden; }
-.theme-menu button.sel { background: color-mix(in srgb, var(--primary-color) 16%, transparent); }
+.theme-menu button.sel, .theme-menu .tm-motion:hover, .theme-menu .tm-motion:focus-visible { background: color-mix(in srgb, var(--primary-color) 16%, transparent); }
 .theme-menu button.sel .tm-mark { visibility: visible; }
 .theme-menu .tm-sw { margin-left: auto; }
+.theme-menu .tm-title.tm-sep { margin-top: 4px; border-top: var(--border); }
+.theme-menu .tm-motion .tm-mark { width: auto; visibility: visible; }
 @media only screen and (max-width: 560px) { .tmux .t-path, .tmux .t-win { display: none; } }
 @media (hover: none) { .tmux .t-msg { visibility: hidden; } }
 @media print { .tmux { display: none; } }

@@ -17,13 +17,17 @@ The library is available as a [Rust crate](https://crates.io/crates/preader) and
 {: style="margin-top: 21px"}
 
 # Features
-- **Multiple Iterators:** Read files using `lines()`, `bytes()`, `chunks()`, or `segments()` depending on your use case
-- **Resumable Reads:** Persist your read position to disk using `save()`, then resume from the same state whenever you want
-- **Read Percentage:** Track how far you have read through the file with the `percent()` method
-- **Autosave:** Automatically saves your state at a configurable byte interval so you don't lose progress if the program crashes
-- **State Management:** Manage saved states through the registry with `names()`, `load()`, `search()`, `delete()`, `resync()` and more
-- **State Verification:** Checks file size, path, modification time, and fingerprint before resuming to detect changes
-- **Windowing:** Control the read range with `start`, `end`, `skip`, and `limit` parameters
+- **Flexible Reading**
+  - Read files using `lines()`, `bytes()`, `chunks()`, or `segments()` depending on your use case
+  - Control the read range with windowing parameters like `start`, `end`, `skip`, and `limit`
+- **State and Resume**
+  - Persist your read position to disk using `save()`, then resume from the same state whenever you want
+  - Automatically saves your state at a configurable byte interval so you don't lose progress on crashes
+  - Manage saved states through the registry with `names()`, `load()`, `search()`, `delete()`, `resync()` and more
+  - State verification using file size, path, modification time, and SHA-256 fingerprint to detect changes
+- **Progress Tracking**
+  - Track how far you have read through the file with the `percent()` method
+  - Integrates with [tqdm](https://github.com/tqdm/tqdm) and [indicatif](https://github.com/console-rs/indicatif)
 - **Cross Platform:** Works on Linux, macOS, and Windows with portable state naming rules
 
 # Contact

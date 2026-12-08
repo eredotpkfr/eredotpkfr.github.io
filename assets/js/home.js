@@ -1,6 +1,6 @@
 (() => {
   const term = document.querySelector(".term");
-  const { reduced, sleep, type, go } = window.eredot;
+  const { motion, sleep, type, go } = window.eredot;
   const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const SIX_MONTHS = 15778800;
@@ -153,7 +153,7 @@
   let busy = false;
   term.addEventListener("click", async (e) => {
     const a = e.target.closest(".post-list a, .ls-names a");
-    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || reduced) return;
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || motion.off) return;
     e.preventDefault();
     e.stopPropagation();
     if (busy) return;
@@ -175,7 +175,7 @@
     park();
   });
 
-  if (reduced || restored) {
+  if (motion.off || restored) {
     showAll();
   } else {
     nodes.forEach((n) => { const cmd = n.querySelector(".cmd"); if (cmd) cmd.textContent = ""; });
