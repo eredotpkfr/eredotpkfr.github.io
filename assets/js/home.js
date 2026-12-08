@@ -97,19 +97,20 @@
     document.documentElement.classList.add("booting");
     const pause = (ms, spread = 0.6) => skip ? 0 : sleep(ms * (1 - spread / 2 + Math.random() * spread));
 
-    // the console scrolls: drop the oldest lines once the log reaches the bottom of the viewport
+    // the console scrolls inside a fixed-height box, so lines moving up are scrolling, not layout shifts
+    box.style.height = `${Math.max(120, innerHeight - 24 - box.getBoundingClientRect().top)}px`;
     const print = (...parts) => {
       const row = document.createElement("div");
       row.append(...parts);
       box.appendChild(row);
-      while (box.children.length > 1 && box.getBoundingClientRect().bottom > innerHeight - 24) box.firstChild.remove();
+      box.scrollTop = box.scrollHeight;
       return row;
     };
 
     for (const [kind, text, ms] of LOG) {
       if (kind === "o") print("[  ", Object.assign(document.createElement("span"), { className: "ok", textContent: "OK" }), `  ] ${text}`);
       else print(`         ${text}`);
-      await pause(ms * 0.7);
+      await pause(ms * 0.6);
     }
 
     print(" ");
@@ -118,12 +119,12 @@
     await pause(120);
     const login = print(`${term.dataset.host} login: `);
     for (const ch of term.dataset.user) {
-      await pause(70);
+      await pause(60);
       login.textContent += ch;
     }
-    await pause(180);
+    await pause(120);
     print("Password: ");
-    await pause(300);
+    await pause(200);
     box.remove();
     document.documentElement.classList.remove("booting");
   }
@@ -133,17 +134,17 @@
     for (const n of nodes) {
       const cmd = n.querySelector(".cmd");
       reveal(n);
-      if (!cmd) { await nap(90); continue; }
+      if (!cmd) { await nap(80); continue; }
 
       const text = cmd.dataset.text;
       cmd.after(cursor);
       if (!text) break;
 
       cursor.classList.add("typing");
-      await nap(325);
-      await type(cmd, text, 20, 40, 1175 / text.length, () => skip);
+      await nap(250);
+      await type(cmd, text, 20, 30, 950 / text.length, () => skip);
       cursor.classList.remove("typing");
-      await nap(200);
+      await nap(150);
     }
     park();
   }
@@ -161,8 +162,8 @@
     const dir = (term.hasAttribute("data-home") ? "projects/" : "") + a.textContent.replace(/\/$/, "");
     finalCmd.after(cursor);
     cursor.classList.add("typing");
-    await type(finalCmd, `cd ${dir}`, 22, 36);
-    await sleep(225);
+    await type(finalCmd, `cd ${dir}`, 22, 26);
+    await sleep(140);
     try { sessionStorage.setItem("cd", a.pathname); } catch (err) {}
     go(a.href);
   });

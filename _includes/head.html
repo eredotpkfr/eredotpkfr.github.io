@@ -29,7 +29,14 @@
           document.querySelector('meta[name="theme-color"]').content = saved.bg;
           window.eredot.icon(saved);
         }
-        if (sessionStorage.getItem("cd") === location.pathname) root.classList.add("cd-in");
+        var path = location.pathname;
+        var nav = performance.getEntriesByType("navigation")[0];
+        var seen = (sessionStorage.getItem("seen") || "").split("|");
+        // arrived via a menu/list click, or opened directly for the first time in this tab (not reload/back)
+        if (sessionStorage.getItem("cd") === path || ({% if page.layout == "home" %}false{% else %}true{% endif %} && nav && nav.type === "navigate" && seen.indexOf(path) < 0 && !matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+          root.classList.add("cd-in");
+          sessionStorage.setItem("seen", seen.concat(path).join("|"));
+        }
       } catch (e) {}
     })(document.documentElement);
   </script>

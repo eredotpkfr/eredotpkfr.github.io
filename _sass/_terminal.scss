@@ -137,7 +137,7 @@ footer .eof.less { background: var(--dim-color); color: var(--background-color);
 .tmux .inner:has(.t-msg:not(:empty)) :is(.t-win, .t-path) { display: none; }
 
 /* page transitions: the screen is cleared, then redrawn top to bottom */
-main, footer { animation: page-in 0.26s steps(9) backwards; }
+main, footer { animation: page-in 0.22s steps(8) backwards; }
 body.leaving main, body.leaving footer { visibility: hidden; }
 @keyframes page-in { from { clip-path: inset(0 -40px 100% -40px); } to { clip-path: inset(0 -40px -40px -40px); } }
 @media (prefers-reduced-motion: reduce) { main, footer { animation: none; } }
@@ -166,7 +166,7 @@ body { padding-bottom: calc(34px + env(safe-area-inset-bottom)); }
 @media print { .tmux { display: none; } }
 
 /* boot log before the first prompt */
-.boot { position: absolute; top: 0; left: 0; right: 0; visibility: visible !important; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--base-color); }
+.boot { position: absolute; top: 0; left: 0; right: 0; overflow: hidden; visibility: visible !important; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--base-color); }
 .boot .ok { color: var(--primary-color); }
 .booting footer { visibility: hidden; }
 
