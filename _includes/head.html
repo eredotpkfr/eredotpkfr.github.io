@@ -7,7 +7,7 @@
   {%- if page.layout == "post" -%}
   <link rel="preconnect" href="https://img.shields.io" crossorigin>
   {%- endif -%}
-  <script>
+  <script data-cfasync="false">
     (function (root) {
       var themes = [{% for t in site.data.themes %}{"id":"{{ t.id }}","bg":"{{ t.bg }}","sw":"{{ t.primary }}"}{% unless forloop.last %},{% endunless %}{% endfor %}];
       window.eredot = { themes: themes };
@@ -37,8 +37,8 @@
   <title>{{ site.terminal.user }}@{{ site.terminal.host }}: {{ tpath }}</title>
   {%- seo title=false -%}
   <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
-  <script src="{{ "/assets/js/site.js" | relative_url }}" defer></script>
+  <script data-cfasync="false" src="{{ "/assets/js/site.js" | relative_url }}" defer></script>
   {%- if page.layout == "home" %}
-  <script src="{{ "/assets/js/home.js" | relative_url }}" defer></script>
+  <script data-cfasync="false" src="{{ "/assets/js/home.js" | relative_url }}" defer></script>
   {%- endif %}
 </head>
