@@ -22,6 +22,11 @@
       document.head.appendChild(icon);
       window.eredot.icon(themes[0]);
       root.classList.add("js");
+      var pref = null;
+      try { pref = localStorage.getItem("motion"); } catch (e) {}
+      // explicit choice wins, otherwise follow the OS "reduce motion" setting
+      var motion = window.eredot.motion = { off: pref ? pref === "off" : matchMedia("(prefers-reduced-motion: reduce)").matches };
+      root.classList.toggle("no-motion", motion.off);
       try {
         var saved = themes.filter(function (t) { return t.id === localStorage.getItem("theme"); })[0];
         if (saved && saved !== themes[0]) {
@@ -29,14 +34,9 @@
           document.querySelector('meta[name="theme-color"]').content = saved.bg;
           window.eredot.icon(saved);
         }
-        var path = location.pathname;
         var nav = performance.getEntriesByType("navigation")[0];
-        var seen = (sessionStorage.getItem("seen") || "").split("|");
-        // arrived via a menu/list click, or opened directly for the first time in this tab (not reload/back)
-        if (sessionStorage.getItem("cd") === path || ({% if page.layout == "home" %}false{% else %}true{% endif %} && nav && nav.type === "navigate" && seen.indexOf(path) < 0 && !matchMedia("(prefers-reduced-motion: reduce)").matches)) {
-          root.classList.add("cd-in");
-          sessionStorage.setItem("seen", seen.concat(path).join("|"));
-        }
+        // animate on menu/list clicks and on any fresh visit, but not on reload or back/forward
+        if ((sessionStorage.getItem("cd") === location.pathname || ({% if page.layout == "home" %}false{% else %}true{% endif %} && nav && nav.type === "navigate")) && !motion.off) root.classList.add("cd-in");
       } catch (e) {}
     })(document.documentElement);
   </script>
