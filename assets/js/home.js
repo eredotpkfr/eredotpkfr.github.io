@@ -60,30 +60,22 @@
   const LOG = [
     ["o", "Finished Load Kernel Modules.", 25],
     ["o", "Finished Apply Kernel Variables.", 20],
-    ["o", "Mounted Kernel Debug File System.", 20],
     ["o", "Started Journal Service.", 45],
-    ["o", "Finished Flush Journal to Persistent Storage.", 30],
-    ["o", "Started Rule-based Manager for Device Events and Files.", 35],
     ["o", "Finished Coldplug All udev Devices.", 80],
     ["o", "Reached target Local File Systems.", 20],
-    ["o", "Finished Create Volatile Files and Directories.", 25],
     ["o", "Started Network Time Synchronization.", 30],
-    ["o", "Reached target System Time Synchronized.", 20],
-    ["o", "Started Network Name Resolution.", 30],
     ["o", "Reached target Network.", 40],
     ["p", "Starting Login Service...", 15],
     ["o", "Started Login Service.", 90],
+    ["o", "Started Daily apt upgrade and clean activities.", 15],
+    ["o", "Started Unattended Upgrades Shutdown.", 25],
     ["o", "Started D-Bus System Message Bus.", 20],
     ["o", "Started Regular background program processing daemon.", 20],
     ["o", "Started Daily apt download activities.", 15],
-    ["o", "Started Daily apt upgrade and clean activities.", 15],
-    ["o", "Started Unattended Upgrades Shutdown.", 25],
     ["p", "Starting OpenBSD Secure Shell server...", 15],
     ["o", "Started OpenBSD Secure Shell server.", 120],
     ["o", "Reached target Multi-User System.", 25],
     ["o", "Reached target Graphical Interface.", 20],
-    ["p", "Starting Record Runlevel Change in UTMP...", 15],
-    ["o", "Finished Record Runlevel Change in UTMP.", 80],
   ];
 
   async function boot() {
@@ -98,7 +90,7 @@
     const pause = (ms, spread = 0.6) => skip ? 0 : sleep(ms * (1 - spread / 2 + Math.random() * spread));
 
     // the console scrolls inside a fixed-height box, so lines moving up are scrolling, not layout shifts
-    box.style.height = `${Math.max(120, innerHeight - 24 - box.getBoundingClientRect().top)}px`;
+    box.style.height = `${Math.max(120, innerHeight - 48 - box.getBoundingClientRect().top)}px`;
     const print = (...parts) => {
       const row = document.createElement("div");
       row.append(...parts);
